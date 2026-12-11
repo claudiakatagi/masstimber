@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mass timber site</title>
+<meta name="claude:search" content="A one-page site management dashboard for a fictional 10-storey mass timber building. Track every CLT panel floor by floor from fabrication to installation, plan truck deliveries against the tower crane and wind, watch panel moisture against the forecast, and follow schedule, QA inspections and RFIs. Looks like a stacked building elevation in warm timber tones with a crane over the roof.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3ecdf,#15120e);--ink:light-dark(#1c1712,#efe6d8);--mut:light-dark(#6b6155,#a99d8d);
+--card:light-dark(#fffaf1,#211b15);--ln:light-dark(#dccfbb,#3a3128);
+--wood:light-dark(#a5652a,#cf8c4a);--site:light-dark(#e0a01c,#e8b040);--ship:light-dark(#2461d4,#5d90f0);
+--fab:light-dark(#9a9389,#746c62);--plan:light-dark(#e8dece,#2b241d);--conc:light-dark(#cfc9bf,#3d3a36);
+--red:light-dark(#cc2f18,#ff6b4f);--focus:light-dark(#2461d4,#8fb2ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(30px,4.4vw,50px);max-width:22ch}
+h2{font-size:clamp(24px,3vw,34px)}
+h3{font-size:18px;line-height:1.2}
+p{margin:0}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button,select,input{min-height:44px;border-radius:8px;border:1px solid var(--ln);background:var(--card);padding:0 14px}
+button{cursor:pointer;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;padding-block:14px;border-bottom:1px solid var(--ln)}
+.top b{font-weight:800;font-size:18px}
+.top .id{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:12px;overflow:hidden;margin-top:24px}
+.kpis div{background:var(--card);padding:14px 16px}
+.kpis strong{display:block;font-size:clamp(26px,3vw,34px);font-weight:800;line-height:1.1}
+.kpis .bad strong{color:var(--red)}
+.hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.chip i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.bldg{position:relative;padding:86px 70px 0 0}
+.mast{position:absolute;right:22px;top:30px;bottom:0;width:16px;background:repeating-linear-gradient(45deg,transparent 0 6px,var(--site) 6px 8px),repeating-linear-gradient(-45deg,transparent 0 6px,var(--site) 6px 8px);border-inline:3px solid var(--site)}
+.jib{position:absolute;right:0;top:0;width:100%;height:90px;overflow:visible}
+.fl{display:grid;grid-template-columns:42px minmax(0,1fr) 22px minmax(0,1fr);gap:3px;margin-bottom:3px;align-items:stretch}
+.lv{font-size:13px;font-weight:600;align-self:center;color:var(--mut)}
+.bay{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+.core{background:var(--conc);border-radius:2px}
+.cell{min-height:26px;padding:0;border-radius:2px;border:0;background:var(--plan);box-shadow:inset 0 0 0 1px var(--ln)}
+.cell.installed{background:var(--wood);box-shadow:none}
+.cell.onsite{background:var(--site);box-shadow:none}
+.cell.shipped{background:var(--ship);box-shadow:none}
+.cell.fabricated{background:var(--fab);box-shadow:none}
+.cell.dim{opacity:.18}
+.cell.sel{outline:3px solid var(--ink);outline-offset:1px;position:relative;z-index:1}
+.pod{display:grid;grid-template-columns:42px minmax(0,1fr);gap:3px}
+.pod div{background:repeating-linear-gradient(135deg,var(--conc) 0 6px,transparent 6px 9px);border:2px solid var(--conc);border-radius:2px;min-height:40px;display:grid;place-items:center;font-size:13px;font-weight:600}
+.ground{height:10px;background:var(--ink);margin-left:45px;border-radius:2px}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:20px}
+.detail dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:14px 0 0}
+.detail dt{color:var(--mut)}
+.detail dd{margin:0;font-weight:600}
+.detail select{width:100%;margin-top:14px}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--ln);display:flex;gap:4px;padding-block:6px}
+.nav a{padding:10px 14px;text-decoration:none;font-weight:600;border-radius:8px;white-space:nowrap}
+.nav a:hover{background:var(--card)}
+section{border-bottom:1px solid var(--ln)}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.head p{max-width:62ch}
+label.inl{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+label.inl input{width:110px}
+.tl{display:grid;gap:6px}
+.tlr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center}
+.tlr .meta{display:grid;gap:4px}
+.tlr .meta input{width:120px}
+.trk{position:relative;height:34px;background:var(--card);border:1px solid var(--ln);border-radius:6px}
+.trk span{position:absolute;top:4px;bottom:4px;border-radius:4px}
+.trk .w{background:repeating-linear-gradient(135deg,var(--red) 0 3px,transparent 3px 7px);opacity:.75}
+.trk .p{background:var(--ink);color:var(--bg);font-size:13px;display:flex;align-items:center;padding-inline:6px;overflow:hidden;white-space:nowrap}
+.trk .p.hold{background:var(--red);color:#fff}
+.trk .a{width:3px;background:var(--ship);top:0;bottom:0}
+.wind{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
+.wind div{font-size:13px;text-align:center;padding:4px 0;border-radius:4px;background:var(--card);border:1px solid var(--ln)}
+.wind div.hi{background:var(--red);color:#fff;border-color:var(--red)}
+.axis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mut)}
+.flags{display:grid;gap:8px;margin-top:18px;padding:0;list-style:none}
+.flags li{padding:10px 14px;border-radius:8px;background:var(--card);border-left:4px solid var(--red)}
+.flags li.ok{border-left-color:var(--wood)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.day{background:var(--card);border:1px solid var(--ln);border-radius:10px;padding:10px 6px;text-align:center;display:grid;gap:4px;font-size:14px}
+.day.wet{border-color:var(--ship);box-shadow:inset 0 0 0 1px var(--ship)}
+.day b{font-size:15px}
+.rain{height:70px;display:flex;align-items:flex-end;justify-content:center}
+.rain i{width:60%;background:var(--ship);border-radius:3px 3px 0 0;display:block}
+.day .g.hi{color:var(--red);font-weight:700}
+.mc{display:grid;gap:4px}
+.mcr{display:grid;grid-template-columns:78px minmax(0,1fr) 52px;gap:10px;align-items:center;border:0;background:none;padding:0 4px;min-height:32px;text-align:left;font-weight:400;font-size:15px}
+.mcr .bar{position:relative;height:16px;background:var(--plan);border-radius:3px}
+.mcr .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--wood);border-radius:3px}
+.mcr.over .bar i{background:var(--red)}
+.mcr .bar u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+.mcr b{text-align:right}
+.mcr.over b{color:var(--red)}
+.gantt{display:grid;gap:6px}
+.gr{display:grid;grid-template-columns:60px minmax(0,1fr) 54px;gap:10px;align-items:center;font-size:14px}
+.gt{position:relative;height:30px;background:var(--card);border:1px solid var(--ln);border-radius:6px}
+.gt .bl{position:absolute;top:3px;height:8px;border-radius:2px;background:var(--fab)}
+.gt .ac{position:absolute;top:14px;height:12px;border-radius:2px;background:var(--plan);box-shadow:inset 0 0 0 1px var(--wood);overflow:hidden}
+.gt .ac i{position:absolute;left:0;top:0;bottom:0;background:var(--wood)}
+.gt .now{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--red)}
+.gaxis{position:relative;height:20px;margin-left:70px;margin-right:64px;font-size:13px;color:var(--mut)}
+.gaxis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mut);margin-top:10px}
+.key i{display:inline-block;width:18px;height:8px;border-radius:2px;margin-right:6px;vertical-align:middle}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--ln);vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td select{min-height:38px;padding:0 8px}
+.st-Fail,.st-Overdue{color:var(--red);font-weight:700}
+.st-Open{color:var(--site);font-weight:700}
+form.add{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+form.add input{flex:1 1 220px}
+details{margin-top:20px}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+footer{padding-block:28px}
+@media(max-width:600px){.bldg{padding-right:0;padding-top:12px}.mast,.jib{display:none}.tlr{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.cell{min-height:22px}.fl{grid-template-columns:34px minmax(0,1fr) 8px minmax(0,1fr)}.bay{gap:1px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band top">
+  <div class="id"><b>Mass timber site</b><span class="mut">Cedar Row · 10 storeys · EMTC · CLT on glulam, concrete core</span></div>
+  <div class="id"><span class="mut small">Sample data for a fictional project. Changes last for this session only.</span><button id="reset" type="button">Reset demo</button></div>
+</header>
+
+<div class="band" style="padding-top:28px">
+  <div class="wrap">
+    <h1 id="title">Loading site status</h1>
+    <div class="kpis" id="kpis"></div>
+
+    <div class="hero">
+      <div>
+        <div class="tools">
+          <div class="seg" role="group" aria-label="Colour panels by">
+            <button type="button" id="m-status" aria-pressed="true">Status</button>
+            <button type="button" id="m-mc" aria-pressed="false">Moisture</button>
+          </div>
+          <div id="chips" class="tools" style="margin:0"></div>
+        </div>
+        <div class="bldg" id="bldg">
+          <svg class="jib" viewBox="0 0 600 90" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
+            <rect x="140" y="26" width="460" height="10" fill="var(--site)"/>
+            <path d="M140 26 L560 4 L600 26" fill="none" stroke="var(--site)" stroke-width="3"/>
+            <rect x="562" y="0" width="12" height="30" fill="var(--site)"/>
+            <rect x="584" y="36" width="16" height="22" fill="var(--fab)"/>
+            <line x1="250" y1="36" x2="250" y2="64" stroke="var(--ink)" stroke-width="1.5"/>
+            <rect x="196" y="64" width="108" height="8" rx="1" fill="var(--wood)"/>
+          </svg>
+          <div class="mast" aria-hidden="true"></div>
+          <div id="stack"></div>
+          <div class="pod"><span class="lv">L1</span><div>Concrete podium and core</div></div>
+          <div class="ground"></div>
+        </div>
+      </div>
+      <aside class="card detail" id="detail" aria-live="polite"></aside>
+    </div>
+  </div>
+</div>
+
+<nav class="band nav scroll" aria-label="Sections" style="padding-block:6px">
+  <a href="#deliveries">Deliveries and crane</a>
+  <a href="#moisture">Moisture and weather</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#qa">QA inspections</a>
+  <a href="#rfis">RFIs</a>
+</nav>
+
+<section class="band" id="deliveries">
+  <div class="wrap">
+    <div class="head">
+      <div><h2>Today's crane plan</h2><p class="mut">Panels are picked straight from the truck to the deck. Move a truck's arrival to clear waits and wind holds.</p></div>
+      <label class="inl">Crane wind limit, gust km/h <input type="number" id="wind-limit" min="20" max="100" step="1"></label>
+    </div>
+    <div class="tlr"><span class="small mut">Forecast gust, km/h</span><div class="wind" id="wind"></div></div>
+    <div class="tlr" style="margin:4px 0 10px"><span></span><div class="axis" id="axis"></div></div>
+    <div class="tl" id="tl"></div>
+    <ul class="flags" id="flags"></ul>
+    <p class="mut small" style="margin-top:12px">Pick rates (20 min per CLT panel, 12 min per glulam column) and the wind limit are planning assumptions. Use the crane manufacturer's and operator's limits on a real site.</p>
+  </div>
+</section>
+
+<section class="band" id="moisture">
+  <div class="wrap two">
+    <div>
+      <div class="head"><div><h2 id="wx-title">7-day forecast</h2><p class="mut">Days with 5 mm or more of rain are outlined. Protect exposed decks and hold CLT deliveries.</p></div></div>
+      <div class="days" id="days"></div>
+      <p class="mut small" style="margin-top:12px">Sample forecast. A live feed needs a weather service connection, which this demo does not have.</p>
+    </div>
+    <div>
+      <div class="head">
+        <div><h2 id="mc-title">Moisture readings</h2><p class="mut">Highest readings on site and on unenclosed levels. Select a row to find the panel.</p></div>
+        <label class="inl">Alert above, % MC <input type="number" id="mc-max" min="8" max="25" step="0.5"></label>
+      </div>
+      <div class="mc" id="mc"></div>
+      <p class="mut small" style="margin-top:12px">The 15% default is a commonly used target before enclosure. Confirm the limit with the CLT supplier and the envelope consultant.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="schedule">
+  <div class="wrap">
+    <div class="head"><div><h2 id="sch-title">Timber erection schedule</h2><p class="mut">Baseline is the thin grey bar. Below it, actual or forecast dates, filled by panels installed. Red line is today.</p></div></div>
+    <div class="gaxis" id="gaxis"></div>
+    <div class="gantt" id="gantt"></div>
+    <div class="key"><span><i style="background:var(--fab)"></i>Baseline, 5 working days a floor</span><span><i style="background:var(--wood)"></i>Installed</span><span><i style="background:var(--plan);box-shadow:inset 0 0 0 1px var(--wood)"></i>Forecast</span></div>
+  </div>
+</section>
+
+<section class="band" id="qa">
+  <div class="wrap">
+    <div class="head"><div><h2 id="qa-title">QA inspections</h2><p class="mut">Connections, fire stopping and encapsulation, by level. Change a result as inspections close.</p></div></div>
+    <div class="scroll"><table class="stack" id="qa-t"><thead><tr><th>Level</th><th>Inspection</th><th>By</th><th>Date</th><th>Result</th></tr></thead><tbody></tbody></table></div>
+  </div>
+</section>
+
+<section class="band" id="rfis">
+  <div class="wrap">
+    <div class="head"><div><h2 id="rfi-title">RFIs</h2><p class="mut">Requests for information. Past the 7-day response window counts as overdue.</p></div></div>
+    <div class="scroll"><table class="stack" id="rfi-t"><thead><tr><th>No.</th><th>Subject</th><th>With</th><th>Days open</th><th>Status</th></tr></thead><tbody></tbody></table></div>
+    <form class="add" id="rfi-form">
+      <input id="rfi-subj" required placeholder="New RFI subject" aria-label="New RFI subject">
+      <select id="rfi-to" aria-label="Send to"><option>Structural</option><option>Architect</option><option>CLT supplier</option><option>Envelope</option><option>Fire consultant</option></select>
+      <button type="submit">Add RFI</button>
+    </form>
+  </div>
+</section>
+
+<footer class="band mut small">
+  <div class="wrap">Cedar Row is fictional. Panel sizes, masses, pick rates and moisture limits are illustrative. Check them against project documents, the supplier and the code that applies (NBC or provincial). Encapsulated mass timber construction (EMTC) rules vary by province.</div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const today=new Date();today.setHours(0,0,0,0);
+const addDays=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x};
+const isWork=d=>d.getDay()!==0&&d.getDay()!==6;
+const addWork=(d,n)=>{let x=new Date(d),k=Math.abs(n);const s=n<0?-1:1;while(k>0){x=addDays(x,s);if(isWork(x))k--}return x};
+const fmt=d=>d.toLocaleDateString('en-CA',{month:'short',day:'numeric'});
+const wday=d=>d.toLocaleDateString('en-CA',{weekday:'short'});
+const toMin=t=>{const [h,m]=t.split(':').map(Number);return h*60+m};
+const toTime=m=>String(Math.floor(m/60)).padStart(2,'0')+':'+String(Math.round(m%60)).padStart(2,'0');
+
+const FLOORS=[10,9,8,7,6,5,4,3,2];
+const STATUS=[['planned','Planned','var(--plan)'],['fabricated','Fabricated','var(--fab)'],['shipped','Shipped','var(--ship)'],['onsite','On site','var(--site)'],['installed','Installed','var(--wood)']];
+const SLABEL=Object.fromEntries(STATUS.map(s=>[s[0],s[1]]));
+const ELAPSED=27; // working days since timber start
+const start=addWork(today,-ELAPSED);
+const ACT=[[0,6],[6,5],[11,6],[17,5],[22,6]]; // L2–L6 actual start, duration (working days)
+const GUST=[22,25,28,30,34,38,44,52,58,55,46,38]; // 06:00–17:00
+const DAY0=360,DAY1=1080; // 06:00–18:00 timeline
+
+function init(){
+  let seed=11;
+  const rnd=()=>{seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const r=(a,b)=>Math.round((a+rnd()*(b-a))*10)/10;
+  const panels=[];
+  for(let f=2;f<=10;f++)for(let p=1;p<=24;p++){
+    let s='planned',truck='',mc=null;
+    if(f<=5||(f===6&&p<=20))s='installed';
+    else if(f===6)s='onsite';
+    else if(f===7)s=p<=10?'onsite':'shipped';
+    else if(f===8||(f===9&&p<=12))s='fabricated';
+    if(s==='installed')mc=f<=4?r(10,13.4):r(11,15.2);
+    if(s==='onsite')mc=r(12,15.4);
+    if(s==='shipped'||s==='fabricated')mc=r(10.8,12.6);
+    if(f===6&&p>20)truck='T-36';
+    if(f===7)truck=p<=5?'T-38':p<=10?'T-39':p<=14?'T-41':p<=18?'T-42':p<=21?'T-43':'T-44';
+    const fi=f-2;let inst=null;
+    if(s==='installed'&&ACT[fi])inst=addWork(start,ACT[fi][0]+Math.floor((p-1)/24*ACT[fi][1]));
+    panels.push({id:`L${String(f).padStart(2,'0')}-P${String(p).padStart(2,'0')}`,f,p,s,truck,mc,inst:inst?inst.getTime():null});
+  }
+  const set=(id,v)=>{panels.find(x=>x.id===id).mc=v};
+  set('L06-P22',16.8);set('L07-P03',17.4);set('L05-P09',15.6);set('L06-P11',15.9);
+  return{panels,sel:'L06-P21',mode:'status',filter:null,limit:50,mcMax:15,
+    trucks:[
+      {id:'Laydown',arr:'07:00',picks:4,min:20,load:'L6 CLT P21–P24 from laydown'},
+      {id:'T-41',arr:'08:00',picks:4,min:20,load:'L7 CLT P11–P14'},
+      {id:'T-42',arr:'09:30',picks:4,min:20,load:'L7 CLT P15–P18'},
+      {id:'T-43',arr:'11:00',picks:3,min:20,load:'L7 CLT P19–P21'},
+      {id:'T-44',arr:'12:30',picks:3,min:20,load:'L7 CLT P22–P24'},
+      {id:'T-45',arr:'13:30',picks:16,min:12,load:'L8 glulam columns ×16'}],
+    qa:[
+      {lv:'L2',item:'Moisture log signed off before encapsulation',by:'Site QC',d:-18,s:'Pass'},
+      {lv:'L3',item:'Ceiling encapsulation, gypsum layers and fastening per drawings',by:'Third-party inspector',d:-9,s:'Pass'},
+      {lv:'L4',item:'Fire stopping at core penetrations',by:'Fire consultant',d:-4,s:'Fail'},
+      {lv:'L4',item:'Panel-to-panel spline screws, spacing and edge distance',by:'Structural',d:-6,s:'Pass'},
+      {lv:'L5',item:'Hold-downs at shear walls by the core',by:'Structural',d:-2,s:'Open'},
+      {lv:'L5',item:'Deck level survey and panel joint tolerances',by:'Site QC',d:-1,s:'Pass'},
+      {lv:'L6',item:'Beam-to-column connector installation',by:'Structural',d:0,s:'Open'},
+      {lv:'L6',item:'Temporary weather protection on the exposed deck',by:'Site QC',d:0,s:'Open'}],
+    rfis:[
+      {n:31,subj:'Conflict: sprinkler main vs glulam beam at grid C/4, L3–L10',to:'Structural',open:-12,s:'Open'},
+      {n:32,subj:'Panel L08-P07 opening resized for duct, confirm reinforcement',to:'CLT supplier',open:-9,s:'Open'},
+      {n:33,subj:'Acoustic underlay thickness at corridor finish transition',to:'Architect',open:-6,s:'Open'},
+      {n:34,subj:'Membrane lap detail at CLT-to-core interface',to:'Envelope',open:-3,s:'Open'},
+      {n:30,subj:'Fire-stopping product for screw penetrations through CLT',to:'Fire consultant',open:-16,s:'Closed'},
+      {n:29,subj:'Crane tie-in loads to the concrete core',to:'Structural',open:-21,s:'Closed'}]};
+}
+
+let S;
+const start0=st=>{S=st&&st.panels?st:init();render()};
+if(window.claude?.hot?.snapshot)window.claude.hot.snapshot(()=>S);
+
+const panel=id=>S.panels.find(p=>p.id===id);
+const mcColor=v=>v==null?'var(--plan)':v>S.mcMax?'var(--red)':`color-mix(in srgb,var(--ship) ${Math.max(0,Math.min(100,(v-9)/(S.mcMax-9)*100))}%,var(--card))`;
+
+function schedule(){
+  let free=7*60;const out=[];
+  [...S.trucks].sort((a,b)=>toMin(a.arr)-toMin(b.arr)).forEach(t=>{
+    const a=toMin(t.arr),s=Math.max(a,free),e=s+t.picks*t.min;
+    let hold=false;
+    for(let h=Math.floor(s/60);h*60<e;h++){const g=GUST[h-6];if(g!=null&&g>S.limit)hold=true}
+    out.push({...t,a,s,e,wait:s-a,hold});free=e;
+  });
+  return out;
+}
+function counts(){const c={};STATUS.forEach(s=>c[s[0]]=0);S.panels.forEach(p=>c[p.s]++);return c}
+const daysOpen=r=>-r.open;
+
+function render(){
+  const c=counts(),tot=S.panels.length,pct=Math.round(c.installed/tot*100);
+  const variance=Math.round(c.installed/24*5-ELAPSED);
+  const cur=[2,3,4,5,6,7,8,9,10].find(f=>S.panels.some(p=>p.f===f&&p.s!=='installed'));
+  const curPct=cur?Math.round(S.panels.filter(p=>p.f===cur&&p.s==='installed').length/24*100):100;
+  const sch=schedule(),issues=sch.filter(j=>j.wait>15||j.hold||j.e>17*60);
+  const alerts=S.panels.filter(p=>p.mc!=null&&p.mc>S.mcMax&&p.s!=='planned').length;
+  const openR=S.rfis.filter(r=>r.s==='Open'),over=openR.filter(r=>daysOpen(r)>7).length;
+  const fails=S.qa.filter(q=>q.s==='Fail').length;
+  const vtxt=variance===0?'on baseline':`${Math.abs(variance)} working day${Math.abs(variance)===1?'':'s'} ${variance<0?'behind':'ahead of'} baseline`;
+  $('#title').textContent=cur?`Level ${cur} deck is ${curPct}% placed, ${vtxt}`:`All timber placed, ${vtxt}`;
+  $('#kpis').innerHTML=[
+    ['Panels installed',`${c.installed} / ${tot}`,`${pct}% of CLT floor panels`,false],
+    ['Schedule',`${variance>0?'+':''}${variance} d`,'Working days against baseline',variance<0],
+    ['Deliveries today',`${sch.length-1}`,`${issues.length} crane conflict${issues.length===1?'':'s'}`,issues.length>0],
+    ['Moisture alerts',`${alerts}`,`Above ${S.mcMax}% MC`,alerts>0],
+    ['Open RFIs',`${openR.length}`,`${over} overdue, ${fails} QA fail${fails===1?'':'s'}`,over+fails>0]
+  ].map(([l,v,s,b])=>`<div class="${b?'bad':''}"><span class="small mut">${l}</span><strong>${v}</strong><span class="small mut">${s}</span></div>`).join('');
+
+  // building
+  $('#m-status').setAttribute('aria-pressed',S.mode==='status');
+  $('#m-mc').setAttribute('aria-pressed',S.mode==='mc');
+  $('#chips').innerHTML=S.mode==='status'
+    ?STATUS.slice().reverse().map(([k,l,col])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${S.filter===k}"><i style="background:${col};box-shadow:inset 0 0 0 1px var(--ln)"></i>${l} ${c[k]}</button>`).join('')
+    :`<span class="chip small mut"><i style="background:${mcColor(10)}"></i>Dry <i style="background:${mcColor(S.mcMax)}"></i>Near limit <i style="background:var(--red)"></i>Over ${S.mcMax}%</span>`;
+  const cell=p=>{
+    const dim=S.mode==='status'&&S.filter&&p.s!==S.filter;
+    const st=S.mode==='mc'?` style="background:${mcColor(p.s==='planned'?null:p.mc)};box-shadow:none"`:'';
+    return `<button type="button" class="cell ${S.mode==='status'?p.s:''}${dim?' dim':''}${S.sel===p.id?' sel':''}" data-id="${p.id}" aria-label="${p.id}, ${SLABEL[p.s]}${p.mc!=null?', '+p.mc+'% MC':''}"${st}></button>`};
+  $('#stack').innerHTML=FLOORS.map(f=>{
+    const ps=S.panels.filter(p=>p.f===f);
+    return `<div class="fl"><span class="lv">L${f}</span><div class="bay">${ps.slice(0,12).map(cell).join('')}</div><div class="core"></div><div class="bay">${ps.slice(12).map(cell).join('')}</div></div>`}).join('');
+
+  // detail
+  const p=S.sel&&panel(S.sel);
+  $('#detail').innerHTML=p?`<span class="small mut">Selected panel</span><h3 style="font-size:28px">${p.id}</h3>
+    <dl><dt>Level, bay</dt><dd>L${p.f}, bay ${p.p<=12?'A':'B'}, strip ${(p.p-1)%12+1}</dd>
+    <dt>Element</dt><dd>CLT floor, 5-ply, 175 mm</dd>
+    <dt>Size</dt><dd>2.4 × 12.0 m, about 2.5 t</dd>
+    <dt>Status</dt><dd>${SLABEL[p.s]}</dd>
+    <dt>Truck</dt><dd>${p.truck||'Not assigned'}</dd>
+    <dt>Moisture</dt><dd style="${p.mc!=null&&p.mc>S.mcMax?'color:var(--red)':''}">${p.mc!=null&&p.s!=='planned'?p.mc+'% MC':'No reading'}</dd>
+    <dt>Installed</dt><dd>${p.inst?fmt(new Date(p.inst)):'Not yet'}</dd></dl>
+    <label class="small mut" for="p-status" style="display:block;margin-top:16px">Change status</label>
+    <select id="p-status">${STATUS.map(([k,l])=>`<option value="${k}"${k===p.s?' selected':''}>${l}</option>`).join('')}</select>
+    <p class="small mut" style="margin-top:12px">Mass assumes about 490 kg/m³. Use the supplier's shop drawing weight for lift plans.</p>`
+    :`<h3>Select a panel</h3><p class="mut" style="margin-top:8px">Click any cell in the building to see its details and change its status.</p>`;
+
+  // deliveries
+  $('#wind-limit').value=S.limit;
+  $('#wind').innerHTML=GUST.map(g=>`<div class="${g>S.limit?'hi':''}">${g}</div>`).join('');
+  $('#axis').innerHTML=GUST.map((_,i)=>`<span>${String(6+i).padStart(2,'0')}</span>`).join('');
+  const X=m=>((m-DAY0)/(DAY1-DAY0)*100).toFixed(2)+'%';
+  const W=(a,b)=>((b-a)/(DAY1-DAY0)*100).toFixed(2)+'%';
+  $('#tl').innerHTML=sch.map(j=>`<div class="tlr"><div class="meta"><b>${j.id}</b><span class="small mut">${j.load}</span>
+    <input type="time" id="arr-${j.id}" data-t="${j.id}" value="${j.arr}" step="900" aria-label="${j.id} arrival time"></div>
+    <div class="trk">${j.wait>0?`<span class="w" style="left:${X(j.a)};width:${W(j.a,j.s)}"></span>`:''}<span class="p${j.hold?' hold':''}" style="left:${X(j.s)};width:${W(j.s,j.e)}">${toTime(j.s)}–${toTime(j.e)}</span><span class="a" style="left:${X(j.a)}"></span></div></div>`).join('');
+  $('#flags').innerHTML=issues.length?issues.map(j=>[
+      j.wait>15?`<li><b>${j.id}</b> waits ${j.wait} min for the crane. Detention charges likely. Move its arrival to ${toTime(j.s)}.</li>`:'',
+      j.hold?`<li><b>${j.id}</b> picks run into gusts above ${S.limit} km/h. Expect a wind hold. Move it earlier or to tomorrow.</li>`:'',
+      j.e>17*60?`<li><b>${j.id}</b> finishes at ${toTime(j.e)}, past the 17:00 crane stop.</li>`:''].join('')).join('')
+    :`<li class="ok">No waits over 15 minutes, no wind holds, crane done by ${toTime(Math.max(...sch.map(j=>j.e)))}.</li>`;
+
+  // weather
+  const wx=[[7,3,0.4,20,58],[8,4,2,40,35],[7,4,18,90,62],[6,3,9,80,40],[9,2,0,10,20],[10,4,0,10,25],[9,5,3,30,30]];
+  const wet=wx.filter(w=>w[2]>=5).length;
+  $('#wx-title').textContent=wet?`${wet} wet day${wet>1?'s':''} this week; protect L6 and L7 decks`:'Dry week ahead';
+  $('#days').innerHTML=wx.map(([hi,lo,mm,pop,g],i)=>{const d=addDays(today,i);return `<div class="day${mm>=5?' wet':''}"><b>${i?wday(d):'Today'}</b><span class="small mut">${fmt(d)}</span>
+    <div class="rain"><i style="height:${Math.max(3,mm/20*100)}%"></i></div><span>${mm} mm</span><span class="small mut">${pop}% chance</span><span>${hi}° / ${lo}°</span><span class="small g${g>S.limit?' hi':''}">Gust ${g}</span></div>`}).join('');
+
+  // moisture
+  $('#mc-max').value=S.mcMax;
+  const read=S.panels.filter(p=>p.mc!=null&&(p.s==='onsite'||(p.s==='installed'&&p.f>=5))).sort((a,b)=>b.mc-a.mc);
+  const hiRead=read.filter(p=>p.mc>S.mcMax).length;
+  $('#mc-title').textContent=hiRead?`${hiRead} panel${hiRead>1?'s':''} above ${S.mcMax}% MC`:`All readings at or below ${S.mcMax}% MC`;
+  const MAXS=20;
+  $('#mc').innerHTML=read.slice(0,12).map(p=>`<button type="button" class="mcr${p.mc>S.mcMax?' over':''}" data-id="${p.id}"><span>${p.id}</span><span class="bar"><i style="width:${Math.min(100,p.mc/MAXS*100)}%"></i><u style="left:${S.mcMax/MAXS*100}%"></u></span><b>${p.mc}%</b></button>`).join('')
+    +`<p class="small mut">${read.length} readings on L5–L7 and on site. Showing the highest 12.</p>`;
+
+  // gantt
+  const rows=[];let fcStart=ACT[4][0]+ACT[4][1];
+  for(let f=2;f<=10;f++){
+    const fi=f-2,b0=fi*5,b1=b0+5;let a0,a1;
+    if(ACT[fi]){a0=ACT[fi][0];a1=a0+ACT[fi][1]}else{a0=fcStart;a1=a0+5;fcStart=a1}
+    const done=S.panels.filter(p=>p.f===f&&p.s==='installed').length/24;
+    rows.push({f,b0,b1,a0,a1,done});
+  }
+  const last=Math.max(...rows.map(r=>Math.max(r.b1,r.a1)))+2;
+  const d0=start,d1=addWork(start,last),span=(d1-d0)/864e5;
+  const G=w=>((addWork(start,w)-d0)/864e5/span*100).toFixed(2);
+  const nowX=((today-d0)/864e5/span*100).toFixed(2);
+  const ticks=[];for(let d=new Date(d0);d<=d1;d=addDays(d,7))ticks.push(d);
+  $('#gaxis').innerHTML=ticks.map(d=>`<span style="left:${((d-d0)/864e5/span*100).toFixed(2)}%">${fmt(d)}</span>`).join('');
+  $('#gantt').innerHTML=rows.slice().reverse().map(r=>`<div class="gr"><b>L${r.f}</b><div class="gt">
+    <span class="bl" style="left:${G(r.b0)}%;width:${(G(r.b1)-G(r.b0)).toFixed(2)}%"></span>
+    <span class="ac" style="left:${G(r.a0)}%;width:${(G(r.a1)-G(r.a0)).toFixed(2)}%"><i style="width:${Math.round(r.done*100)}%"></i></span>
+    <span class="now" style="left:${nowX}%"></span></div><span class="small mut">${Math.round(r.done*100)}%</span></div>`).join('');
+  const topOut=fmt(addWork(start,rows[8].a1)),topBase=fmt(addWork(start,rows[8].b1));
+  $('#sch-title').textContent=`Timber tops out ${topOut}, baseline ${topBase}`;
+
+  // QA
+  $('#qa-title').textContent=fails?`${fails} failed inspection${fails>1?'s':''} to re-inspect`:'No failed inspections';
+  $('#qa-t tbody').innerHTML=S.qa.map((q,i)=>`<tr><td>${q.lv}</td><td>${esc(q.item)}</td><td>${q.by}</td><td>${fmt(addDays(today,q.d))}</td>
+    <td><select data-qa="${i}" id="qa-${i}" aria-label="Result" class="st-${q.s}">${['Pass','Open','Fail'].map(s=>`<option${s===q.s?' selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('');
+
+  // RFIs
+  $('#rfi-title').textContent=over?`${over} RFI${over>1?'s':''} past the response window`:`${openR.length} open RFIs, none overdue`;
+  $('#rfi-t tbody').innerHTML=S.rfis.slice().sort((a,b)=>(a.s>b.s?-1:a.s<b.s?1:a.open-b.open)).map(r=>{
+    const od=r.s==='Open'&&daysOpen(r)>7;
+    return `<tr><td>${r.n}</td><td>${esc(r.subj)}</td><td>${esc(r.to)}</td><td class="${od?'st-Overdue':''}">${r.s==='Open'?daysOpen(r):'–'}</td>
+    <td><select data-rfi="${r.n}" id="rfi-${r.n}" aria-label="Status">${['Open','Closed'].map(s=>`<option${s===r.s?' selected':''}>${s}</option>`).join('')}</select></td></tr>`}).join('');
+}
+
+// events
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-id],[data-f],#m-status,#m-mc,#reset');if(!b)return;
+  if(b.id==='reset'){S=init();render();return}
+  if(b.id==='m-status'){S.mode='status';render();return}
+  if(b.id==='m-mc'){S.mode='mc';S.filter=null;render();return}
+  if(b.dataset.f){S.filter=S.filter===b.dataset.f?null:b.dataset.f;render();return}
+  if(b.dataset.id){S.sel=b.dataset.id;render();if(b.classList.contains('mcr'))$('#bldg').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='p-status'){const p=panel(S.sel);p.s=t.value;if(t.value==='installed'&&!p.inst)p.inst=today.getTime();if(t.value!=='installed')p.inst=null;if(p.mc==null&&t.value!=='planned')p.mc=12;}
+  else if(t.dataset.t){const j=S.trucks.find(x=>x.id===t.dataset.t);if(t.value)j.arr=t.value}
+  else if(t.id==='wind-limit'){const v=+t.value;if(v>0)S.limit=v}
+  else if(t.id==='mc-max'){const v=+t.value;if(v>0)S.mcMax=v}
+  else if(t.dataset.qa){S.qa[+t.dataset.qa].s=t.value}
+  else if(t.dataset.rfi){S.rfis.find(r=>r.n===+t.dataset.rfi).s=t.value}
+  else return;
+  render();
+  if(t.id)document.getElementById(t.id)?.focus();
+});
+$('#rfi-form').addEventListener('submit',e=>{
+  e.preventDefault();const subj=$('#rfi-subj').value.trim();if(!subj)return;
+  S.rfis.push({n:Math.max(...S.rfis.map(r=>r.n))+1,subj,to:$('#rfi-to').value,open:0,s:'Open'});
+  $('#rfi-subj').value='';render();
+});
+
+window.claude?.hot?.ready?window.claude.hot.ready(start0):start0(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
