@@ -2,6 +2,8 @@
 
 A one-page site management dashboard for a mass timber building, for demos and portfolio use.
 
+**Live demo:** https://claudiakatagi.github.io/masstimber/
+
 Open `index.html` in a browser. There is no build step, backend or saved data: changes last for the session, and **Reset demo** restores the sample data.
 
 ## What it covers
