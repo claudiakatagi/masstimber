@@ -81,6 +81,9 @@ section{border-bottom:1px solid var(--ln)}
 .sig div{display:grid;gap:2px}
 .sig b{font-size:17px}
 .sig a{text-decoration-color:var(--ln);text-underline-offset:3px}
+.now{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.now div{background:var(--card);padding:8px 12px;display:grid}
+.now b{font-size:20px}
 .find{font-size:17px;font-weight:600;margin-top:6px}
 .find.bad{color:var(--red)}
 label.inl{display:inline-flex;align-items:center;gap:8px;font-size:15px}
@@ -278,9 +281,11 @@ footer{padding-block:28px}
 <section class="band" id="moisture">
   <div class="wrap two">
     <div>
-      <div class="head"><div><h2>Weather</h2><p class="find" id="wx-title"></p><p class="mut small">7-day outlook. Days with 5 mm or more of rain are outlined.</p></div></div>
+      <div class="head"><div><h2>Weather</h2><p class="find" id="wx-title"></p><p class="mut small">7-day outlook. Days with 5 mm or more of rain are outlined.</p></div>
+        <label class="inl">Site <select id="wx-loc" aria-label="Weather location"></select></label></div>
+      <div class="now" id="wx-now" hidden></div>
       <div class="days" id="days"></div>
-      <p class="mut small" style="margin-top:12px">Sample forecast. A live feed needs a weather service connection, which this demo does not have.</p>
+      <p class="mut small" style="margin-top:12px" id="wx-src"></p>
     </div>
     <div>
       <div class="head">
@@ -350,7 +355,7 @@ const SLABEL=Object.fromEntries(STATUS.map(s=>[s[0],s[1]]));
 const ELAPSED=27; // working days since timber start
 const start=addWork(today,-ELAPSED);
 const ACT=[[0,6],[6,5],[11,6],[17,5],[22,6]]; // L2–L6 actual start, duration (working days)
-const GUST=[22,25,28,30,34,38,44,52,58,55,46,38]; // 06:00–17:00
+let GUST=[22,25,28,30,34,38,44,52,58,55,46,38]; // 06:00–17:00, replaced by live data when available
 const DAY0=360,DAY1=1080; // 06:00–18:00 timeline
 
 function init(){
@@ -426,7 +431,27 @@ function schedule(){
 function counts(){const c={};STATUS.forEach(s=>c[s[0]]=0);S.panels.forEach(p=>c[p.s]++);return c}
 const daysOpen=r=>-r.open;
 
-const WX=[[7,3,0.4,20,58],[8,4,2,40,35],[7,4,18,90,62],[6,3,9,80,40],[9,2,0,10,20],[10,4,0,10,25],[9,5,3,30,30]];
+let WX=[[7,3,0.4,20,58,88],[8,4,2,40,35,84],[7,4,18,90,62,93],[6,3,9,80,40,91],[9,2,0,10,20,76],[10,4,0,10,25,72],[9,5,3,30,30,80]]; // hi, lo, mm, %, gust, RH, date
+let WXSRC={live:false,name:''},NOW=null;
+const LOCS={vancouver:['Vancouver, BC',49.28,-123.12],victoria:['Victoria, BC',48.43,-123.37],calgary:['Calgary, AB',51.05,-114.07],toronto:['Toronto, ON',43.65,-79.38],montreal:['Montréal, QC',45.50,-73.57]};
+const num=v=>{const n=Number(v);return Number.isFinite(n)?n:null};
+async function loadWx(key){
+  const [name,lat,lon]=LOCS[key]||LOCS.vancouver;
+  const url=`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_gusts_10m&hourly=relative_humidity_2m,wind_gusts_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_gusts_10m_max&timezone=auto&forecast_days=7`;
+  const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),8000);
+  try{
+    const r=await fetch(url,{signal:ac.signal});if(!r.ok)throw new Error(r.status);
+    const j=await r.json(),d=j.daily,h=j.hourly;
+    const rh=d.time.map(t=>{const v=h.time.map((x,i)=>String(x).startsWith(t)?num(h.relative_humidity_2m[i]):null).filter(v=>v!=null);return v.length?Math.round(v.reduce((a,b)=>a+b,0)/v.length):null});
+    WX=d.time.map((t,i)=>[Math.round(num(d.temperature_2m_max[i])),Math.round(num(d.temperature_2m_min[i])),Math.round((num(d.precipitation_sum[i])||0)*10)/10,num(d.precipitation_probability_max[i])??0,Math.round(num(d.wind_gusts_10m_max[i])||0),rh[i],String(t)]);
+    GUST=Array.from({length:12},(_,k)=>{const i=h.time.indexOf(`${d.time[0]}T${String(6+k).padStart(2,'0')}:00`);return i<0?0:Math.round(num(h.wind_gusts_10m[i])||0)});
+    NOW=j.current?{t:num(j.current.temperature_2m),rh:num(j.current.relative_humidity_2m),w:num(j.current.wind_speed_10m),g:num(j.current.wind_gusts_10m)}:null;
+    WXSRC={live:true,name,at:new Date()};
+  }catch(e){WXSRC={live:false,name};NOW=null}
+  finally{clearTimeout(tm)}
+  render();
+}
+const wxDate=(w,i)=>{if(w[6]){const [y,m,dd]=w[6].split('-').map(Number);return new Date(y,m-1,dd)}return addDays(today,i)};
 const clock=m=>`Today ${toTime(Math.max(0,m))}`;
 function decisions(){
   const D=[],sch=schedule(),c=counts();
@@ -444,7 +469,7 @@ function decisions(){
       acts:[['go','Defer to tomorrow',()=>{t.def=true}],['','Keep, operator decides',()=>{}]]});}
   });
   const wi=WX.findIndex((w,i)=>i>0&&i<4&&w[2]>=5);
-  if(wi>0&&!S.flags.protect){const w=WX[wi],d=addDays(today,wi),exp=S.panels.filter(p=>p.s==='onsite'||(p.s==='installed'&&p.f>=6)).length;
+  if(wi>0&&!S.flags.protect){const w=WX[wi],d=wxDate(w,wi),exp=S.panels.filter(p=>p.s==='onsite'||(p.s==='installed'&&p.f>=6)).length;
     D.push({key:`rain-${wi}`,rank:(wi-1)*1440+600,when:`Before ${wday(d)} ${fmt(d)}`,
       title:`Protect exposed decks before ${wday(d)}'s rain`,why:`${w[2]} mm forecast, ${w[3]}% chance. ${exp} panels are on site or on unenclosed L6–L7 decks.`,
       imp:`Wet CLT can <b>delay encapsulation</b> while it dries`,
@@ -554,8 +579,11 @@ function render(){
   const wx=WX;
   const wet=wx.filter(w=>w[2]>=5).length;
   $('#wx-title').textContent=wet?`${wet} wet day${wet>1?'s':''} ahead · protect L6 and L7 decks`:'Dry week ahead';
-  $('#days').innerHTML=wx.map(([hi,lo,mm,pop,g],i)=>{const d=addDays(today,i);return `<div class="day${mm>=5?' wet':''}"><b>${i?wday(d):'Today'}</b><span class="small mut">${fmt(d)}</span>
-    <div class="rain"><i style="height:${Math.max(3,mm/20*100)}%"></i></div><span>${mm} mm</span><span class="small mut">${pop}% chance</span><span>${hi}° / ${lo}°</span><span class="small g${g>S.limit?' hi':''}">Gust ${g}</span></div>`}).join('');
+  $('#wx-src').innerHTML=WXSRC.live?`Live forecast for ${esc(WXSRC.name)}, updated ${WXSRC.at.toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit',hour12:false})}. <a href="https://open-meteo.com/" rel="noopener">Weather data by Open-Meteo.com</a>`:'Sample forecast. Live data loads on the published site.';
+  $('#wx-now').innerHTML=NOW?[['Now',`${Math.round(NOW.t)}°C`],['Humidity',`${Math.round(NOW.rh)}%`],['Wind',`${Math.round(NOW.w)} km/h`],['Gusts',`${Math.round(NOW.g)} km/h`]].map(([l,v])=>`<div><span class="small mut">${l}</span><b>${v}</b></div>`).join(''):'';
+  $('#wx-now').hidden=!NOW;
+  $('#days').innerHTML=wx.map(([hi,lo,mm,pop,g,rh],i)=>{const d=wxDate(wx[i],i);return `<div class="day${mm>=5?' wet':''}"><b>${i?wday(d):'Today'}</b><span class="small mut">${fmt(d)}</span>
+    <div class="rain"><i style="height:${Math.max(3,mm/20*100)}%"></i></div><span>${mm} mm</span><span class="small mut">${pop}% chance</span><span>${hi}° / ${lo}°</span>${rh!=null?`<span class="small mut">RH ${rh}%</span>`:''}<span class="small g${g>S.limit?' hi':''}">Gust ${g}</span></div>`}).join('');
 
   // moisture
   $('#mc-max').value=S.mcMax;
@@ -635,6 +663,11 @@ $('#rfi-form').addEventListener('submit',e=>{
 });
 
 window.claude?.hot?.ready?window.claude.hot.ready(start0):start0(window.claude?.hot?.data??{});
+let loc='vancouver';try{loc=localStorage.getItem('mt-wx-loc')||loc}catch(e){}
+if(!LOCS[loc])loc='vancouver';
+$('#wx-loc').innerHTML=Object.entries(LOCS).map(([k,v])=>`<option value="${k}"${k===loc?' selected':''}>${v[0]}</option>`).join('');
+$('#wx-loc').addEventListener('change',e=>{try{localStorage.setItem('mt-wx-loc',e.target.value)}catch(x){}loadWx(e.target.value)});
+loadWx(loc);
 }
 </script>
 </body>
