@@ -77,6 +77,10 @@ a{color:inherit}
 section{border-bottom:1px solid var(--ln)}
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
 .head p{max-width:62ch}
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px;border-top:1px solid var(--ln);padding-top:20px}
+.sig div{display:grid;gap:2px}
+.sig b{font-size:17px}
+.sig a{text-decoration-color:var(--ln);text-underline-offset:3px}
 .find{font-size:17px;font-weight:600;margin-top:6px}
 .find.bad{color:var(--red)}
 label.inl{display:inline-flex;align-items:center;gap:8px;font-size:15px}
@@ -195,7 +199,7 @@ footer{padding-block:28px}
 
 <header class="band top">
   <div class="id"><b>Mass timber site</b><span class="mut">Cedar Row · 10 storeys · EMTC · CLT on glulam, concrete core</span></div>
-  <div class="id"><span class="mut small">Sample data · fictional project</span><button id="reset" type="button">Reset demo</button></div>
+  <div class="id"><span class="mut small">Sample data · fictional project · by <a href="https://www.linkedin.com/in/claudiayurikatagi/" rel="noopener">Claudia Katagi</a></span><button id="reset" type="button">Reset demo</button></div>
 </header>
 
 <nav class="band nav scroll" aria-label="Sections">
@@ -317,8 +321,13 @@ footer{padding-block:28px}
   </div>
 </section>
 
-<footer class="band mut small">
-  <div class="wrap">Cedar Row is fictional. Panel sizes, masses, pick rates and moisture limits are illustrative. Check them against project documents, the supplier and the code that applies (NBC or provincial). Encapsulated mass timber construction (EMTC) rules vary by province.</div>
+<footer class="band small">
+  <div class="wrap sig">
+    <div><span class="mut">Concept, product and build</span><b><a href="https://www.linkedin.com/in/claudiayurikatagi/" rel="noopener">Claudia Katagi</a></b><span class="mut">VP, Data &amp; AI Strategy</span></div>
+    <div><span class="mut">Mass timber expertise</span><b>Niall Clark</b><span class="mut">Construction domain partner</span></div>
+    <div><span class="mut">Personal project, built with AI</span><b><a href="https://github.com/claudiakatagi/masstimber" rel="noopener">View source on GitHub</a></b><span class="mut">Decision intelligence prototype</span></div>
+  </div>
+  <div class="wrap mut" style="margin-top:20px">Cedar Row is fictional. Panel sizes, masses, pick rates and moisture limits are illustrative. Check them against project documents, the supplier and the code that applies (NBC or provincial). Encapsulated mass timber construction (EMTC) rules vary by province.</div>
 </footer>
 
 <script>

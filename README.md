@@ -17,3 +17,9 @@ Open `index.html` in a browser. There is no build step, backend or saved data: c
 ## Sample project
 
 *Cedar Row* is fictional: 10 storeys, an EMTC building in Canada (metric), with CLT floors on a glulam frame, a concrete core and an L1 podium. Every number in it is illustrative: panel sizes and masses, pick rates, the 50 km/h crane wind limit and the 15% MC limit. Check them against project documents, the supplier, crane manufacturer limits and the applicable code (NBC or provincial).
+
+## Credits
+
+- **Concept, product and build:** [Claudia Katagi](https://www.linkedin.com/in/claudiayurikatagi/), VP, Data & AI Strategy
+- **Mass timber expertise:** Niall Clark, construction domain partner
+- Personal project, built with AI (Claude).
