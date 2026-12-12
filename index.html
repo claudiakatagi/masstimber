@@ -10,11 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f2ede3,#191612);--ink:light-dark(#2a2118,#efe7da);--mut:light-dark(#6e6253,#a99c8a);
---card:light-dark(#fbf8f2,#231e18);--ln:light-dark(#ddd3c2,#3b332a);
---wood:light-dark(#7b4f2c,#c08a5c);--site:light-dark(#c4643f,#e07f58);--ship:light-dark(#7f9a78,#9cb894);
---fab:light-dark(#c9b993,#7d7059);--plan:light-dark(#ebe4d6,#2b251e);--conc:light-dark(#cdc8bf,#3f3b36);
---red:light-dark(#a6321d,#ff7d62);--focus:light-dark(#4f6d48,#a9c79f)}
+--bg:light-dark(#f6f5f1,#141613);--ink:light-dark(#1d221e,#eceee9);--mut:light-dark(#5f665f,#a3aaa1);
+--card:light-dark(#ffffff,#1c1f1b);--ln:light-dark(#e1dfd7,#323630);
+--wood:light-dark(#86593a,#c4916a);--site:light-dark(#c99a45,#d8b066);--ship:light-dark(#8ea688,#a3bb9c);
+--fab:light-dark(#d2ccbe,#6f6a5e);--plan:light-dark(#efede7,#252822);--conc:light-dark(#cfccc4,#3d3f3a);
+--red:light-dark(#b4492a,#ec7b5c);--focus:light-dark(#2e4a3a,#9fc2ab);--crane:light-dark(#c99a45,#d8b066)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -43,14 +43,14 @@ a{color:inherit}
 .hero{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:15px}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:14px;min-height:38px;padding:0 10px}
 .chip i{width:14px;height:14px;border-radius:3px;display:inline-block}
 .chip[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .seg{display:inline-flex;border:1px solid var(--ln);border-radius:8px;overflow:hidden}
 .seg button{border:0;border-radius:0}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .bldg{position:relative;padding:86px 70px 0 0}
-.mast{position:absolute;right:22px;top:30px;bottom:0;width:16px;background:repeating-linear-gradient(45deg,transparent 0 6px,var(--site) 6px 8px),repeating-linear-gradient(-45deg,transparent 0 6px,var(--site) 6px 8px);border-inline:3px solid var(--site)}
+.mast{position:absolute;right:22px;top:30px;bottom:0;width:16px;background:repeating-linear-gradient(45deg,transparent 0 6px,var(--crane) 6px 8px),repeating-linear-gradient(-45deg,transparent 0 6px,var(--crane) 6px 8px);border-inline:3px solid var(--crane)}
 .jib{position:absolute;right:0;top:0;width:100%;height:90px;overflow:visible}
 .fl{display:grid;grid-template-columns:42px minmax(0,1fr) 22px minmax(0,1fr);gap:3px;margin-bottom:3px;align-items:stretch}
 .lv{font-size:13px;font-weight:600;align-self:center;color:var(--mut)}
@@ -72,11 +72,13 @@ a{color:inherit}
 .detail dd{margin:0;font-weight:600}
 .detail select{width:100%;margin-top:14px}
 .nav{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--ln);display:flex;gap:4px;padding-block:6px}
-.nav a{padding:10px 14px;text-decoration:none;font-weight:600;border-radius:8px;white-space:nowrap}
+.nav a{flex:none;padding:10px 14px;text-decoration:none;font-weight:600;border-radius:8px;white-space:nowrap}
 .nav a:hover{background:var(--card)}
 section{border-bottom:1px solid var(--ln)}
 .head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
 .head p{max-width:62ch}
+.find{font-size:17px;font-weight:600;margin-top:6px}
+.find.bad{color:var(--red)}
 label.inl{display:inline-flex;align-items:center;gap:8px;font-size:15px}
 label.inl input{width:110px}
 .tl{display:grid;gap:6px}
@@ -137,11 +139,11 @@ form.add input{flex:1 1 220px}
 details{margin-top:20px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 footer{padding-block:28px}
-.dec{--dk:#43543f;--dc:#4f6249;--dl:#6a7f64;--dt:#f2ede3;background:var(--dk);color:var(--dt);color-scheme:dark;padding-block:clamp(16px,2.2vw,26px)}
+.dec{--dk:#24382c;--dc:#2f4637;--dl:#47604f;--dt:#f2ede3;background:var(--dk);color:var(--dt);color-scheme:dark;padding-block:clamp(16px,2.2vw,26px)}
 .dec h1{font-size:clamp(22px,2.4vw,28px);max-width:none}
 .dhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
 .dhead>div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
-.dmut{color:#cbd6c5;font-size:14px}
+.dmut{color:#c3d1c6;font-size:14px}
 .pbars{display:grid;gap:10px;margin-top:18px;max-width:760px}
 .pb{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14px}
 .pb .tr{position:relative;height:18px;background:var(--plan);border-radius:9px;box-shadow:inset 0 0 0 1px var(--ln)}
@@ -158,19 +160,19 @@ footer{padding-block:28px}
 .dcard{background:var(--dc);border:1px solid var(--dl);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start}
 .dcard.new{animation:rise .5s ease-out}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
-.dcard .when{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#ffcfb4}
-.dcard .when i{width:8px;height:8px;border-radius:50%;background:#ffcfb4}
-.dcard.now .when{color:#ffb595}.dcard.now .when i{background:#ffb595;animation:blink 1.6s ease-in-out infinite}
+.dcard .when{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#f2b69c}
+.dcard .when i{width:8px;height:8px;border-radius:50%;background:#f2b69c}
+.dcard.now .when{color:#ff9f80}.dcard.now .when i{background:#ff9f80;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 .dcard h3{font-size:17px;line-height:1.2}
-.dcard p{color:#d9e0d3;font-size:14px;line-height:1.4}
-.dcard p b{color:#ffd8c2;font-weight:600}
+.dcard p{color:#d3ddd5;font-size:14px;line-height:1.4}
+.dcard p b{color:#ffffff;font-weight:600}
 .dbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
-.dbtn button,.ghost{min-height:40px;padding:0 12px;font-size:15px;background:transparent;color:var(--dt);border-color:#6f826a}
-.dbtn button.go{background:#d0704a;border-color:#d0704a;color:#1d140e}
+.dbtn button,.ghost{min-height:40px;padding:0 12px;font-size:15px;background:transparent;color:var(--dt);border-color:#5f7a67}
+.dbtn button.go{background:#f6f5f1;border-color:#f6f5f1;color:#1d2a22}
 .ghost:disabled{display:none}
 .dempty{background:var(--dc);border-radius:12px;padding:16px}
-#dlog{margin-top:10px;color:#d9e0d3;font-size:14px}
+#dlog{margin-top:10px;color:#d3ddd5;font-size:14px}
 #dlog summary{min-height:36px}
 @media(max-width:600px){.dcard:not(:first-child) p{display:none}}
 #dlog ol{margin:4px 0 0;padding-left:22px;display:grid;gap:3px}
@@ -184,6 +186,7 @@ footer{padding-block:28px}
 @keyframes next{50%{box-shadow:0 0 0 3px var(--ink)}}
 @media(max-width:600px){.bldg{padding-right:0;padding-top:12px}.mast,.jib{display:none}.tlr{grid-template-columns:118px minmax(0,1fr);gap:6px}.tlr .meta{flex-direction:column;align-items:stretch;gap:0}.tlr .meta b{font-size:13px}.tlr .meta input{width:100%;min-height:30px;font-size:14px}.trk{height:44px}.trk .lb{display:none}.trk .p{font-size:0;padding:0}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.cell{min-height:22px}.fl{grid-template-columns:34px minmax(0,1fr) 8px minmax(0,1fr)}.bay{gap:1px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+@media(max-width:600px){.kpis{grid-template-columns:1fr 1fr}.kpis div:last-child{grid-column:1/-1}.pb{grid-template-columns:96px minmax(0,1fr) 44px;gap:8px}.nav a{padding:10px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -192,8 +195,18 @@ footer{padding-block:28px}
 
 <header class="band top">
   <div class="id"><b>Mass timber site</b><span class="mut">Cedar Row · 10 storeys · EMTC · CLT on glulam, concrete core</span></div>
-  <div class="id"><span class="mut small">Sample data for a fictional project. Changes last for this session only.</span><button id="reset" type="button">Reset demo</button></div>
+  <div class="id"><span class="mut small">Sample data · fictional project</span><button id="reset" type="button">Reset demo</button></div>
 </header>
+
+<nav class="band nav scroll" aria-label="Sections">
+  <a href="#decisions">Decisions</a>
+  <a href="#status">Status</a>
+  <a href="#deliveries">Crane</a>
+  <a href="#moisture">Weather and moisture</a>
+  <a href="#schedule">Schedule</a>
+  <a href="#qa">QA</a>
+  <a href="#rfis">RFIs</a>
+</nav>
 
 <section class="band dec" id="decisions" aria-labelledby="dec-title">
   <div class="wrap">
@@ -206,9 +219,10 @@ footer{padding-block:28px}
   </div>
 </section>
 
-<div class="band" style="padding-top:28px">
+<div class="band" id="status">
   <div class="wrap">
-    <h2 id="title" style="font-size:clamp(26px,3.4vw,40px);max-width:24ch">Loading site status</h2>
+    <h2>Project status</h2>
+    <p id="title" class="find">Loading</p>
     <div class="pbars" id="pbars"></div>
     <div class="kpis" id="kpis"></div>
 
@@ -223,9 +237,9 @@ footer{padding-block:28px}
         </div>
         <div class="bldg" id="bldg">
           <svg class="jib" viewBox="0 0 600 90" preserveAspectRatio="xMaxYMin meet" aria-hidden="true">
-            <rect x="140" y="26" width="460" height="10" fill="var(--site)"/>
-            <path d="M140 26 L560 4 L600 26" fill="none" stroke="var(--site)" stroke-width="3"/>
-            <rect x="562" y="0" width="12" height="30" fill="var(--site)"/>
+            <rect x="140" y="26" width="460" height="10" fill="var(--crane)"/>
+            <path d="M140 26 L560 4 L600 26" fill="none" stroke="var(--crane)" stroke-width="3"/>
+            <rect x="562" y="0" width="12" height="30" fill="var(--crane)"/>
             <rect x="584" y="36" width="16" height="22" fill="var(--fab)"/>
             <g class="trol">
               <rect x="238" y="35" width="24" height="7" rx="1" fill="var(--ink)"/>
@@ -244,18 +258,11 @@ footer{padding-block:28px}
   </div>
 </div>
 
-<nav class="band nav scroll" aria-label="Sections" style="padding-block:6px">
-  <a href="#deliveries">Deliveries and crane</a>
-  <a href="#moisture">Moisture and weather</a>
-  <a href="#schedule">Schedule</a>
-  <a href="#qa">QA inspections</a>
-  <a href="#rfis">RFIs</a>
-</nav>
 
 <section class="band" id="deliveries">
   <div class="wrap">
     <div class="head">
-      <div><h2>Today's crane plan</h2><p class="mut small">Edit an arrival time to re-plan. Hatched = truck waiting, red = wind hold.</p></div>
+      <div><h2>Crane and deliveries</h2><p class="find" id="cr-find"></p><p class="mut small">Edit an arrival time to re-plan. Hatched: truck waiting. Red: wind hold.</p></div>
       <label class="inl">Crane wind limit, gust km/h <input type="number" id="wind-limit" min="20" max="100" step="1"></label>
     </div>
     <div class="tlr" style="margin-bottom:6px"><span class="small mut">Hour and gust, km/h</span><div class="wind" id="wind"></div></div>
@@ -267,13 +274,13 @@ footer{padding-block:28px}
 <section class="band" id="moisture">
   <div class="wrap two">
     <div>
-      <div class="head"><div><h2 id="wx-title">7-day forecast</h2><p class="mut">Days with 5 mm or more of rain are outlined. Protect exposed decks and hold CLT deliveries.</p></div></div>
+      <div class="head"><div><h2>Weather</h2><p class="find" id="wx-title"></p><p class="mut small">7-day outlook. Days with 5 mm or more of rain are outlined.</p></div></div>
       <div class="days" id="days"></div>
       <p class="mut small" style="margin-top:12px">Sample forecast. A live feed needs a weather service connection, which this demo does not have.</p>
     </div>
     <div>
       <div class="head">
-        <div><h2 id="mc-title">Moisture readings</h2><p class="mut">Highest readings on site and on unenclosed levels. Select a row to find the panel.</p></div>
+        <div><h2>Moisture</h2><p class="find" id="mc-title"></p><p class="mut small">Highest readings on site and on unenclosed levels. Select a row to find the panel.</p></div>
         <label class="inl">Alert above, % MC <input type="number" id="mc-max" min="8" max="25" step="0.5"></label>
       </div>
       <div class="mc" id="mc"></div>
@@ -284,7 +291,7 @@ footer{padding-block:28px}
 
 <section class="band" id="schedule">
   <div class="wrap">
-    <div class="head"><div><h2 id="sch-title">Timber erection schedule</h2><p class="mut">Baseline is the thin grey bar. Below it, actual or forecast dates, filled by panels installed. Red line is today.</p></div></div>
+    <div class="head"><div><h2>Schedule</h2><p class="find" id="sch-title"></p><p class="mut small">Timber erection by level: baseline above, actual or forecast below, filled by panels installed. The vertical line is today.</p></div></div>
     <div class="gaxis" id="gaxis"></div>
     <div class="gantt" id="gantt"></div>
     <div class="key"><span><i style="background:var(--fab)"></i>Baseline, 5 working days a floor</span><span><i style="background:var(--wood)"></i>Installed</span><span><i style="background:var(--plan);box-shadow:inset 0 0 0 1px var(--wood)"></i>Forecast</span></div>
@@ -293,14 +300,14 @@ footer{padding-block:28px}
 
 <section class="band" id="qa">
   <div class="wrap">
-    <div class="head"><div><h2 id="qa-title">QA inspections</h2><p class="mut">Connections, fire stopping and encapsulation, by level. Change a result as inspections close.</p></div></div>
+    <div class="head"><div><h2>QA inspections</h2><p class="find" id="qa-title"></p><p class="mut small">Connections, fire stopping and encapsulation, by level.</p></div></div>
     <div class="scroll"><table class="stack" id="qa-t"><thead><tr><th>Level</th><th>Inspection</th><th>By</th><th>Date</th><th>Result</th></tr></thead><tbody></tbody></table></div>
   </div>
 </section>
 
 <section class="band" id="rfis">
   <div class="wrap">
-    <div class="head"><div><h2 id="rfi-title">RFIs</h2><p class="mut">Requests for information. Past the 7-day response window counts as overdue.</p></div></div>
+    <div class="head"><div><h2>RFIs</h2><p class="find" id="rfi-title"></p><p class="mut small">Requests for information. Over 7 days without a response is overdue.</p></div></div>
     <div class="scroll"><table class="stack" id="rfi-t"><thead><tr><th>No.</th><th>Subject</th><th>With</th><th>Days open</th><th>Status</th></tr></thead><tbody></tbody></table></div>
     <form class="add" id="rfi-form">
       <input id="rfi-subj" required placeholder="New RFI subject" aria-label="New RFI subject">
@@ -479,14 +486,14 @@ function render(){
   const openR=S.rfis.filter(r=>r.s==='Open'),over=openR.filter(r=>daysOpen(r)>7).length;
   const fails=S.qa.filter(q=>q.s==='Fail').length;
   const vtxt=variance===0?'on baseline':`${Math.abs(variance)} working day${Math.abs(variance)===1?'':'s'} ${variance<0?'behind':'ahead of'} baseline`;
-  $('#title').textContent=cur?`Level ${cur} deck is ${curPct}% placed, ${vtxt}`:`All timber placed, ${vtxt}`;
+  $('#title').textContent=(cur?`Level ${cur} deck ${curPct}% placed · `:'All timber placed · ')+vtxt.charAt(0).toUpperCase()+vtxt.slice(1);
   const curN=cur?S.panels.filter(p=>p.f===cur&&p.s==='installed').length:24,basePct=Math.min(100,Math.round(ELAPSED/45*100));
   const pbKey=`${curN}-${c.installed}`;
   if($('#pbars').dataset.k!==pbKey){$('#pbars').dataset.k=pbKey;
   $('#pbars').innerHTML=`<div class="pb cur"><span>Level ${cur||10} deck<br><span class="mut">${curN} of 24 panels</span></span><div class="tr" role="progressbar" aria-valuenow="${curPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Level ${cur||10} deck progress"><i style="width:${curPct}%"></i></div><b>${curPct}%</b></div>
     <div class="pb ov"><span>All timber<br><span class="mut">${c.installed} of ${tot} panels</span></span><div class="tr" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="All timber progress"><i style="width:${pct}%"></i><u style="left:${basePct}%"></u><em style="left:${basePct}%">Baseline today ${basePct}%</em></div><b>${pct}%</b></div>`;}
   $('#kpis').innerHTML=[
-    ['Panels installed',`${c.installed} / ${tot}`,`${pct}% of CLT floor panels`,false],
+    ['Crane picks at risk',`${sch.filter(j=>j.hold).reduce((a,j)=>a+j.picks,0)}`,`of ${sch.reduce((a,j)=>a+j.picks,0)} planned today`,sch.some(j=>j.hold)],
     ['Schedule',`${variance>0?'+':''}${variance} d`,'Working days against baseline',variance<0],
     ['Deliveries today',`${sch.filter(j=>j.id!=='Laydown').length}`,`${issues.length} crane conflict${issues.length===1?'':'s'}`,issues.length>0],
     ['Moisture alerts',`${alerts}`,`Above ${S.mcMax}% MC`,alerts>0],
@@ -530,12 +537,14 @@ function render(){
   const W=(a,b)=>((b-a)/(DAY1-DAY0)*100).toFixed(2)+'%';
   $('#tl').innerHTML=sch.map(j=>`<div class="tlr"><div class="meta"><b>${j.id}</b><input type="time" id="arr-${j.id}" data-t="${j.id}" value="${j.arr}" step="900" aria-label="${j.id} arrival time"></div>
     <div class="trk">${j.wait>0?`<span class="w" style="left:${X(j.a)};width:${W(j.a,j.s)}"></span>`:''}<span class="p${j.hold?' hold':''}" style="left:${X(j.s)};width:${W(j.s,j.e)}" title="${j.load}">${toTime(j.s)}–${toTime(j.e)}</span><span class="lb" style="${(j.e-DAY0)/(DAY1-DAY0)>.72?`right:calc(${(100-(j.s-DAY0)/(DAY1-DAY0)*100).toFixed(2)}% + 8px)`:`left:calc(${X(j.e)} + 8px)`}">${j.load}</span><span class="a" style="left:${X(j.a)}"></span></div></div>`).join('')+S.trucks.filter(t=>t.def).map(t=>`<div class="tlr"><div class="meta"><b>${t.id}</b></div><div class="trk"><span class="p" style="left:1%;right:1%;background:var(--fab);color:var(--ink)">Deferred to tomorrow 07:00 · ${t.load}</span></div></div>`).join('');
-  $('#csum').innerHTML=(issues.length?`<b>${issues.length} conflict${issues.length>1?'s':''}</b>, resolve in <a href="#decisions">Decisions needed now</a>. `:`No conflicts, crane done by ${toTime(Math.max(...sch.map(j=>j.e)))}. `)+'Pick rates (20 min per CLT panel, 12 per glulam column) and the wind limit are planning assumptions.';
+  $('#cr-find').textContent=issues.length?`${issues.length} conflict${issues.length>1?'s':''} today · ${sch.reduce((a,j)=>a+j.picks,0)} picks planned`:`No conflicts · ${sch.reduce((a,j)=>a+j.picks,0)} picks planned`;
+  $('#cr-find').classList.toggle('bad',issues.length>0);
+  $('#csum').innerHTML=(issues.length?`Resolve conflicts in <a href="#decisions">Decisions</a>. `:`Crane done by ${toTime(Math.max(...sch.map(j=>j.e)))}. `)+'Pick rates (20 min per CLT panel, 12 per glulam column) and the wind limit are planning assumptions.';
 
   // weather
   const wx=WX;
   const wet=wx.filter(w=>w[2]>=5).length;
-  $('#wx-title').textContent=wet?`${wet} wet day${wet>1?'s':''} this week; protect L6 and L7 decks`:'Dry week ahead';
+  $('#wx-title').textContent=wet?`${wet} wet day${wet>1?'s':''} ahead · protect L6 and L7 decks`:'Dry week ahead';
   $('#days').innerHTML=wx.map(([hi,lo,mm,pop,g],i)=>{const d=addDays(today,i);return `<div class="day${mm>=5?' wet':''}"><b>${i?wday(d):'Today'}</b><span class="small mut">${fmt(d)}</span>
     <div class="rain"><i style="height:${Math.max(3,mm/20*100)}%"></i></div><span>${mm} mm</span><span class="small mut">${pop}% chance</span><span>${hi}° / ${lo}°</span><span class="small g${g>S.limit?' hi':''}">Gust ${g}</span></div>`}).join('');
 
@@ -567,14 +576,17 @@ function render(){
     <span class="ac" style="left:${G(r.a0)}%;width:${(G(r.a1)-G(r.a0)).toFixed(2)}%"><i style="width:${Math.round(r.done*100)}%"></i></span>
     <span class="now" style="left:${nowX}%"></span></div><span class="small mut">${Math.round(r.done*100)}%</span></div>`).join('');
   const topOut=fmt(addWork(start,rows[8].a1)),topBase=fmt(addWork(start,rows[8].b1));
-  $('#sch-title').textContent=`Timber tops out ${topOut}, baseline ${topBase}`;
+  $('#sch-title').textContent=`Timber top-out forecast ${topOut} · baseline ${topBase}`;
 
+  $('#wx-title').classList.toggle('bad',wet>0);$('#mc-title').classList.toggle('bad',hiRead>0);
   // QA
   $('#qa-title').textContent=fails?`${fails} failed inspection${fails>1?'s':''} to re-inspect`:'No failed inspections';
   $('#qa-t tbody').innerHTML=S.qa.map((q,i)=>`<tr><td>${q.lv}</td><td>${esc(q.item)}</td><td>${q.by}</td><td>${fmt(addDays(today,q.d))}</td>
     <td><select data-qa="${i}" id="qa-${i}" aria-label="Result" class="st-${q.s}">${['Pass','Open','Fail'].map(s=>`<option${s===q.s?' selected':''}>${s}</option>`).join('')}</select></td></tr>`).join('');
 
+  $('#qa-title').classList.toggle('bad',fails>0);
   // RFIs
+  $('#rfi-title').classList.toggle('bad',over>0);
   $('#rfi-title').textContent=over?`${over} RFI${over>1?'s':''} past the response window`:`${openR.length} open RFIs, none overdue`;
   $('#rfi-t tbody').innerHTML=S.rfis.slice().sort((a,b)=>(a.s>b.s?-1:a.s<b.s?1:a.open-b.open)).map(r=>{
     const od=r.s==='Open'&&daysOpen(r)>7;
