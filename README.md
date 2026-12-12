@@ -20,8 +20,6 @@ Open `index.html` in a browser. There is no build step, backend or saved data: c
 
 ## Credits
 
-- **Strategy, concept and product:** [Claudia Katagi](https://www.linkedin.com/in/claudiayurikatagi/)
-- **Mass timber expertise:** [Niall Clarke](https://www.linkedin.com/in/niall-clarke-17153496/), construction domain partner
-- **Build:** Claude Code
-
-Personal project.
+- **Strategy, concept, product and implementation:** [Claudia Katagi](https://www.linkedin.com/in/claudiayurikatagi/)
+- **Mass timber and construction expertise:** [Niall Clarke](https://www.linkedin.com/in/niall-clarke-17153496/)
+- **Built with:** Claude Code and GitHub. Personal project.
