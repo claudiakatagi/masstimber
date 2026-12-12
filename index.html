@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mass timber site</title>
-<meta name="claude:search" content="A one-page site management dashboard for a fictional 10-storey mass timber building. Track every CLT panel floor by floor from fabrication to installation, plan truck deliveries against the tower crane and wind, watch panel moisture against the forecast, and follow schedule, QA inspections and RFIs. Looks like a stacked building elevation in warm timber tones with a crane over the roof.">
+<meta name="claude:search" content="A decision-first site management dashboard for a fictional 10-storey mass timber building. It opens with the three most urgent decisions, such as rescheduling trucks around crane wind holds or protecting decks before rain, each with evidence and one-click actions, and the next decision moves up as each is resolved. Below, an animated tower crane sets CLT panels on a stacked building elevation, followed by moisture, weather, schedule, QA and RFI sections.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
@@ -135,6 +135,38 @@ form.add input{flex:1 1 220px}
 details{margin-top:20px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 footer{padding-block:28px}
+.dec{--dk:light-dark(#241c14,#0e0b08);--dc:light-dark(#32281e,#1d1712);--dt:#f5eee2;background:var(--dk);color:var(--dt);color-scheme:dark}
+.dec h1{max-width:none}
+.dhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
+.dmut{color:#c9bba7;margin-top:8px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.dcard{background:var(--dc);border:1px solid #4a3d30;border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+.dcard.new{animation:rise .5s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+.dcard .when{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--site)}
+.dcard .when i{width:9px;height:9px;border-radius:50%;background:var(--site)}
+.dcard.now .when{color:#ff8a70}.dcard.now .when i{background:#ff8a70;animation:blink 1.6s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+.dcard h3{font-size:22px;line-height:1.15}
+.dcard p{color:#dccfbd;font-size:15px}
+.dcard .imp{font-size:14px;color:var(--dt);border-top:1px solid #4a3d30;padding-top:10px}
+.dcard .imp b{color:var(--site)}
+.dbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.dbtn button{background:transparent;color:var(--dt);border-color:#6a5a48}
+.dbtn button.go{background:var(--site);border-color:var(--site);color:#1c1712}
+.ghost{background:transparent;color:var(--dt);border-color:#6a5a48}
+.ghost:disabled{opacity:.4;cursor:default}
+.dempty{background:var(--dc);border-radius:14px;padding:24px;font-size:18px}
+#dlog{margin-top:18px;color:#dccfbd}
+#dlog ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px;font-size:15px}
+.trol{animation:trol 16s ease-in-out infinite}
+.cab{transform-box:fill-box;transform-origin:top;animation:cab 16s ease-in-out infinite}
+.load{animation:load 16s ease-in-out infinite}
+@keyframes trol{0%,10%{transform:translateX(270px)}42%,62%{transform:translateX(0)}92%,100%{transform:translateX(270px)}}
+@keyframes cab{0%,44%{transform:scaleY(1)}52%,56%{transform:scaleY(1.8)}62%,100%{transform:scaleY(1)}}
+@keyframes load{0%,44%{transform:translateY(0);opacity:1}52%,56%{transform:translateY(17.6px);opacity:1}58%,94%{transform:translateY(17.6px);opacity:0}96%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
+.cell.next{animation:next 1.4s ease-in-out infinite;position:relative;z-index:1}
+@keyframes next{50%{box-shadow:0 0 0 3px var(--ink)}}
 @media(max-width:600px){.bldg{padding-right:0;padding-top:12px}.mast,.jib{display:none}.tlr{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.cell{min-height:22px}.fl{grid-template-columns:34px minmax(0,1fr) 8px minmax(0,1fr)}.bay{gap:1px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -148,9 +180,20 @@ footer{padding-block:28px}
   <div class="id"><span class="mut small">Sample data for a fictional project. Changes last for this session only.</span><button id="reset" type="button">Reset demo</button></div>
 </header>
 
+<section class="band dec" id="decisions" aria-labelledby="dec-title">
+  <div class="wrap">
+    <div class="dhead">
+      <div><h1 id="dec-title">Decisions needed now</h1><p id="dec-sub" class="dmut">Ranked by deadline.</p></div>
+      <button type="button" id="undo" class="ghost">Undo last decision</button>
+    </div>
+    <div class="dgrid" id="dgrid"></div>
+    <details id="dlog"><summary id="dlog-sum">Decision log</summary><ol id="dlog-list"></ol></details>
+  </div>
+</section>
+
 <div class="band" style="padding-top:28px">
   <div class="wrap">
-    <h1 id="title">Loading site status</h1>
+    <h2 id="title" style="font-size:clamp(26px,3.4vw,40px);max-width:24ch">Loading site status</h2>
     <div class="kpis" id="kpis"></div>
 
     <div class="hero">
@@ -168,8 +211,11 @@ footer{padding-block:28px}
             <path d="M140 26 L560 4 L600 26" fill="none" stroke="var(--site)" stroke-width="3"/>
             <rect x="562" y="0" width="12" height="30" fill="var(--site)"/>
             <rect x="584" y="36" width="16" height="22" fill="var(--fab)"/>
-            <line x1="250" y1="36" x2="250" y2="64" stroke="var(--ink)" stroke-width="1.5"/>
-            <rect x="196" y="64" width="108" height="8" rx="1" fill="var(--wood)"/>
+            <g class="trol">
+              <rect x="238" y="35" width="24" height="7" rx="1" fill="var(--ink)"/>
+              <rect class="cab" x="249.25" y="42" width="1.5" height="22" fill="var(--ink)"/>
+              <g class="load"><rect x="196" y="64" width="108" height="8" rx="1" fill="var(--wood)"/><rect x="196" y="64" width="108" height="2.5" rx="1" fill="#fff" opacity=".25"/></g>
+            </g>
           </svg>
           <div class="mast" aria-hidden="true"></div>
           <div id="stack"></div>
@@ -299,7 +345,7 @@ function init(){
   }
   const set=(id,v)=>{panels.find(x=>x.id===id).mc=v};
   set('L06-P22',16.8);set('L07-P03',17.4);set('L05-P09',15.6);set('L06-P11',15.9);
-  return{panels,sel:'L06-P21',mode:'status',filter:null,limit:50,mcMax:15,
+  return{panels,sel:'L06-P21',mode:'status',filter:null,limit:50,mcMax:15,done:[],hist:[],flags:{},
     trucks:[
       {id:'Laydown',arr:'07:00',picks:4,min:20,load:'L6 CLT P21–P24 from laydown'},
       {id:'T-41',arr:'08:00',picks:4,min:20,load:'L7 CLT P11–P14'},
@@ -334,7 +380,7 @@ const mcColor=v=>v==null?'var(--plan)':v>S.mcMax?'var(--red)':`color-mix(in srgb
 
 function schedule(){
   let free=7*60;const out=[];
-  [...S.trucks].sort((a,b)=>toMin(a.arr)-toMin(b.arr)).forEach(t=>{
+  S.trucks.filter(t=>!t.def).sort((a,b)=>toMin(a.arr)-toMin(b.arr)).forEach(t=>{
     const a=toMin(t.arr),s=Math.max(a,free),e=s+t.picks*t.min;
     let hold=false;
     for(let h=Math.floor(s/60);h*60<e;h++){const g=GUST[h-6];if(g!=null&&g>S.limit)hold=true}
@@ -345,7 +391,66 @@ function schedule(){
 function counts(){const c={};STATUS.forEach(s=>c[s[0]]=0);S.panels.forEach(p=>c[p.s]++);return c}
 const daysOpen=r=>-r.open;
 
+const WX=[[7,3,0.4,20,58],[8,4,2,40,35],[7,4,18,90,62],[6,3,9,80,40],[9,2,0,10,20],[10,4,0,10,25],[9,5,3,30,30]];
+const clock=m=>`Today ${toTime(Math.max(0,m))}`;
+function decisions(){
+  const D=[],sch=schedule(),c=counts();
+  sch.forEach(j=>{
+    const t=S.trucks.find(x=>x.id===j.id);
+    if(j.wait>15)D.push({key:`wait-${j.id}-${j.arr}`,rank:j.a-30,now:true,when:`Call supplier by ${toTime(j.a-30)}`,
+      title:`Move ${j.id} to ${toTime(j.s)}`,why:`${j.load}. The crane is busy until ${toTime(j.s)}, so the truck would idle ${j.wait} min.`,
+      imp:`<b>${j.wait} min</b> truck idle, detention risk`,
+      acts:[['go',`Move to ${toTime(j.s)}`,()=>{t.arr=toTime(j.s)}],['',`Keep ${j.arr}`,()=>{}]]});
+    if(j.hold||j.e>17*60){const g=Math.max(...GUST.filter((_,i)=>(6+i)*60<j.e&&(7+i)*60>j.s));
+      D.push({key:`hold-${j.id}-${j.arr}-${S.limit}`,rank:j.s-60,now:true,when:`Decide by ${toTime(j.s-60)}`,
+      title:j.hold?`Re-plan ${j.id}: gusts to ${g} km/h`:`${j.id} runs past crane hours`,
+      why:j.hold?`${j.load}. Picks ${toTime(j.s)}–${toTime(j.e)} overlap gusts above the ${S.limit} km/h limit.`:`${j.load}. Picks end ${toTime(j.e)}, after the 17:00 stop.`,
+      imp:`<b>${j.picks} crane picks</b> at risk today`,
+      acts:[['go','Defer to tomorrow 07:00',()=>{t.def=true}],['','Keep, operator decides on site',()=>{}]]});}
+  });
+  const wi=WX.findIndex((w,i)=>i>0&&i<4&&w[2]>=5);
+  if(wi>0&&!S.flags.protect){const w=WX[wi],d=addDays(today,wi),exp=S.panels.filter(p=>p.s==='onsite'||(p.s==='installed'&&p.f>=6)).length;
+    D.push({key:`rain-${wi}`,rank:(wi-1)*1440+600,when:`Before ${wday(d)} ${fmt(d)}`,
+      title:`Protect exposed decks before ${wday(d)}'s rain`,why:`${w[2]} mm forecast, ${w[3]}% chance. ${exp} panels are on site or on unenclosed L6–L7 decks.`,
+      imp:`Wet CLT can <b>delay encapsulation</b> while it dries`,
+      acts:[['go','Approve tarps and hold CLT deliveries',()=>{S.flags.protect='full'}],['','Tarps only',()=>{S.flags.protect='tarps'}]]});}
+  const wetP=S.panels.filter(p=>p.mc!=null&&p.mc>S.mcMax&&(p.s==='installed'||p.s==='onsite'));
+  if(wetP.length&&!S.flags.enc){const fl=[...new Set(wetP.map(p=>'L'+p.f))].sort();
+    D.push({key:`mc-${S.mcMax}-${wetP.length}`,rank:1700,when:'Before next encapsulation',
+      title:`Hold encapsulation on ${fl.join(', ')}`,why:`${wetP.length} panels read above ${S.mcMax}% MC, highest ${wetP.map(p=>p.id+' '+p.mc+'%').sort((a,b)=>parseFloat(b.split(' ')[1])-parseFloat(a.split(' ')[1])).slice(0,2).join(', ')}.`,
+      imp:`Closing in wet timber risks <b>trapped moisture</b>`,
+      acts:[['go','Hold and re-test in 48 h',()=>{S.flags.enc='hold'}],['','Proceed with consultant sign-off',()=>{S.flags.enc='proceed'}]]});}
+  S.qa.forEach((q,i)=>{if(q.s==='Fail')D.push({key:`qa-${i}`,rank:1500+i,when:`Before ${q.lv} close-in`,
+    title:`Book re-inspection: ${q.lv} ${q.item.toLowerCase()}`,why:`Failed ${fmt(addDays(today,q.d))}, inspected by ${q.by}. ${q.lv} ceilings can't close until it passes.`,
+    imp:`Blocks <b>${q.lv} close-in</b>`,acts:[['go','Fix and book re-inspection',()=>{q.s='Open'}],['','Escalate to trade foreman',()=>{}]]})});
+  S.rfis.forEach(r=>{if(r.s==='Open'&&-r.open>7&&!r.esc)D.push({key:`rfi-${r.n}`,rank:1600-(-r.open),when:`${-r.open} days open`,
+    title:`Escalate RFI ${r.n} to ${r.to}`,why:esc(r.subj)+'.',imp:`<b>${-r.open-7} days</b> past the 7-day response window`,
+    acts:[['go','Escalate today',()=>{r.esc=true}],['','Wait 2 more days',()=>{r.esc=true}]]})});
+  const v=Math.round(c.installed/24*5-ELAPSED);
+  if(v<=-2&&!S.flags.recover)D.push({key:'recover',rank:2600,when:'This week',
+    title:`Recover ${-v} working days`,why:`Timber erection is ${-v} working days behind baseline.`,
+    imp:`Top-out slips <b>${-v} working days</b> if nothing changes`,
+    acts:[['go','Approve Saturday crane shifts',()=>{S.flags.recover='sat'}],['','Accept the new top-out date',()=>{S.flags.recover='accept'}]]});
+  const done=new Set(S.done.map(d=>d.key));
+  return D.filter(d=>!done.has(d.key)).sort((a,b)=>a.rank-b.rank);
+}
+let shown=new Set(),DEC=[];
+function renderDecisions(){
+  DEC=decisions();const top=DEC.slice(0,3);
+  $('#dec-title').textContent=DEC.length?`${DEC.length} decision${DEC.length>1?'s':''} needed`:'No decisions waiting';
+  $('#dec-sub').textContent=DEC.length?`Showing the ${Math.min(3,DEC.length)} most urgent, ranked by deadline. Resolve one and the next moves up.`:'Every open decision is resolved. New ones appear here as data changes.';
+  $('#dgrid').innerHTML=top.length?top.map((d,i)=>`<article class="dcard${d.now?' now':''}${shown.has(d.key)?'':' new'}">
+    <span class="when"><i></i>${d.when}</span><h3>${d.title}</h3><p>${d.why}</p><div class="imp">${d.imp}</div>
+    <div class="dbtn">${d.acts.map((a,k)=>`<button type="button" class="${a[0]}" data-dec="${i}" data-act="${k}">${a[1]}</button>`).join('')}</div></article>`).join('')
+    :`<div class="dempty">Nothing to decide right now. The site is running to plan.</div>`;
+  shown=new Set(top.map(d=>d.key));
+  $('#undo').disabled=!S.hist.length;
+  $('#dlog-sum').textContent=`Decision log (${S.done.length})`;
+  $('#dlog-list').innerHTML=S.done.map(d=>`<li><b>${d.time}</b> ${d.title}: ${d.choice}</li>`).join('')||'<li>No decisions yet.</li>';
+}
+
 function render(){
+  renderDecisions();
   const c=counts(),tot=S.panels.length,pct=Math.round(c.installed/tot*100);
   const variance=Math.round(c.installed/24*5-ELAPSED);
   const cur=[2,3,4,5,6,7,8,9,10].find(f=>S.panels.some(p=>p.f===f&&p.s!=='installed'));
@@ -359,7 +464,7 @@ function render(){
   $('#kpis').innerHTML=[
     ['Panels installed',`${c.installed} / ${tot}`,`${pct}% of CLT floor panels`,false],
     ['Schedule',`${variance>0?'+':''}${variance} d`,'Working days against baseline',variance<0],
-    ['Deliveries today',`${sch.length-1}`,`${issues.length} crane conflict${issues.length===1?'':'s'}`,issues.length>0],
+    ['Deliveries today',`${sch.filter(j=>j.id!=='Laydown').length}`,`${issues.length} crane conflict${issues.length===1?'':'s'}`,issues.length>0],
     ['Moisture alerts',`${alerts}`,`Above ${S.mcMax}% MC`,alerts>0],
     ['Open RFIs',`${openR.length}`,`${over} overdue, ${fails} QA fail${fails===1?'':'s'}`,over+fails>0]
   ].map(([l,v,s,b])=>`<div class="${b?'bad':''}"><span class="small mut">${l}</span><strong>${v}</strong><span class="small mut">${s}</span></div>`).join('');
@@ -370,10 +475,11 @@ function render(){
   $('#chips').innerHTML=S.mode==='status'
     ?STATUS.slice().reverse().map(([k,l,col])=>`<button type="button" class="chip" data-f="${k}" aria-pressed="${S.filter===k}"><i style="background:${col};box-shadow:inset 0 0 0 1px var(--ln)"></i>${l} ${c[k]}</button>`).join('')
     :`<span class="chip small mut"><i style="background:${mcColor(10)}"></i>Dry <i style="background:${mcColor(S.mcMax)}"></i>Near limit <i style="background:var(--red)"></i>Over ${S.mcMax}%</span>`;
+  const nextId=(S.panels.find(p=>p.f===cur&&p.s==='onsite')||{}).id;
   const cell=p=>{
     const dim=S.mode==='status'&&S.filter&&p.s!==S.filter;
     const st=S.mode==='mc'?` style="background:${mcColor(p.s==='planned'?null:p.mc)};box-shadow:none"`:'';
-    return `<button type="button" class="cell ${S.mode==='status'?p.s:''}${dim?' dim':''}${S.sel===p.id?' sel':''}" data-id="${p.id}" aria-label="${p.id}, ${SLABEL[p.s]}${p.mc!=null?', '+p.mc+'% MC':''}"${st}></button>`};
+    return `<button type="button" class="cell ${S.mode==='status'?p.s:''}${dim?' dim':''}${S.sel===p.id?' sel':''}${p.id===nextId?' next':''}" data-id="${p.id}" aria-label="${p.id}, ${SLABEL[p.s]}${p.mc!=null?', '+p.mc+'% MC':''}"${st}></button>`};
   $('#stack').innerHTML=FLOORS.map(f=>{
     const ps=S.panels.filter(p=>p.f===f);
     return `<div class="fl"><span class="lv">L${f}</span><div class="bay">${ps.slice(0,12).map(cell).join('')}</div><div class="core"></div><div class="bay">${ps.slice(12).map(cell).join('')}</div></div>`}).join('');
@@ -401,7 +507,7 @@ function render(){
   const W=(a,b)=>((b-a)/(DAY1-DAY0)*100).toFixed(2)+'%';
   $('#tl').innerHTML=sch.map(j=>`<div class="tlr"><div class="meta"><b>${j.id}</b><span class="small mut">${j.load}</span>
     <input type="time" id="arr-${j.id}" data-t="${j.id}" value="${j.arr}" step="900" aria-label="${j.id} arrival time"></div>
-    <div class="trk">${j.wait>0?`<span class="w" style="left:${X(j.a)};width:${W(j.a,j.s)}"></span>`:''}<span class="p${j.hold?' hold':''}" style="left:${X(j.s)};width:${W(j.s,j.e)}">${toTime(j.s)}–${toTime(j.e)}</span><span class="a" style="left:${X(j.a)}"></span></div></div>`).join('');
+    <div class="trk">${j.wait>0?`<span class="w" style="left:${X(j.a)};width:${W(j.a,j.s)}"></span>`:''}<span class="p${j.hold?' hold':''}" style="left:${X(j.s)};width:${W(j.s,j.e)}">${toTime(j.s)}–${toTime(j.e)}</span><span class="a" style="left:${X(j.a)}"></span></div></div>`).join('')+S.trucks.filter(t=>t.def).map(t=>`<div class="tlr"><div class="meta"><b>${t.id}</b><span class="small mut">${t.load}</span></div><div class="trk"><span class="p" style="left:1%;right:1%;background:var(--fab)">Deferred to tomorrow 07:00</span></div></div>`).join('');
   $('#flags').innerHTML=issues.length?issues.map(j=>[
       j.wait>15?`<li><b>${j.id}</b> waits ${j.wait} min for the crane. Detention charges likely. Move its arrival to ${toTime(j.s)}.</li>`:'',
       j.hold?`<li><b>${j.id}</b> picks run into gusts above ${S.limit} km/h. Expect a wind hold. Move it earlier or to tomorrow.</li>`:'',
@@ -409,7 +515,7 @@ function render(){
     :`<li class="ok">No waits over 15 minutes, no wind holds, crane done by ${toTime(Math.max(...sch.map(j=>j.e)))}.</li>`;
 
   // weather
-  const wx=[[7,3,0.4,20,58],[8,4,2,40,35],[7,4,18,90,62],[6,3,9,80,40],[9,2,0,10,20],[10,4,0,10,25],[9,5,3,30,30]];
+  const wx=WX;
   const wet=wx.filter(w=>w[2]>=5).length;
   $('#wx-title').textContent=wet?`${wet} wet day${wet>1?'s':''} this week; protect L6 and L7 decks`:'Dry week ahead';
   $('#days').innerHTML=wx.map(([hi,lo,mm,pop,g],i)=>{const d=addDays(today,i);return `<div class="day${mm>=5?' wet':''}"><b>${i?wday(d):'Today'}</b><span class="small mut">${fmt(d)}</span>
@@ -460,7 +566,11 @@ function render(){
 
 // events
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-id],[data-f],#m-status,#m-mc,#reset');if(!b)return;
+  const b=e.target.closest('[data-id],[data-f],[data-dec],#m-status,#m-mc,#reset,#undo');if(!b)return;
+  if(b.dataset.dec){const d=DEC[+b.dataset.dec],a=d&&d.acts[+b.dataset.act];if(!a)return;
+    const {hist,...rest}=S;S.hist.push(JSON.stringify(rest));if(S.hist.length>30)S.hist.shift();
+    a[2]();const n=new Date();S.done.push({key:d.key,title:d.title,choice:a[1],time:n.toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'})});render();return}
+  if(b.id==='undo'){const h=S.hist.pop();if(h){const hist=S.hist;S={...JSON.parse(h),hist};render()}return}
   if(b.id==='reset'){S=init();render();return}
   if(b.id==='m-status'){S.mode='status';render();return}
   if(b.id==='m-mc'){S.mode='mc';S.filter=null;render();return}
