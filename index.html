@@ -81,9 +81,9 @@ section{border-bottom:1px solid var(--ln)}
 .sig div{display:grid;gap:2px}
 .sig b{font-size:17px}
 .sig a{text-decoration-color:var(--ln);text-underline-offset:3px}
-.now{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin-bottom:10px}
-.now div{background:var(--card);padding:8px 12px;display:grid}
-.now b{font-size:20px}
+.wxnow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin-bottom:10px}
+.wxnow div{background:var(--card);padding:8px 12px;display:grid}
+.wxnow b{font-size:20px}
 .find{font-size:17px;font-weight:600;margin-top:6px}
 .find.bad{color:var(--red)}
 label.inl{display:inline-flex;align-items:center;gap:8px;font-size:15px}
@@ -169,7 +169,7 @@ footer{padding-block:28px}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}}
 .dcard .when{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#f2b69c}
 .dcard .when i{width:8px;height:8px;border-radius:50%;background:#f2b69c}
-.dcard.now .when{color:#ff9f80}.dcard.now .when i{background:#ff9f80;animation:blink 1.6s ease-in-out infinite}
+.dcard.urgent .when{color:#ff9f80}.dcard.urgent .when i{background:#ff9f80;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
 .dcard h3{font-size:17px;line-height:1.2}
 .dcard p{color:#d3ddd5;font-size:14px;line-height:1.4}
@@ -283,7 +283,7 @@ footer{padding-block:28px}
     <div>
       <div class="head"><div><h2>Weather</h2><p class="find" id="wx-title"></p><p class="mut small">7-day outlook. Days with 5 mm or more of rain are outlined.</p></div>
         <label class="inl">Site <select id="wx-loc" aria-label="Weather location"></select></label></div>
-      <div class="now" id="wx-now" hidden></div>
+      <div class="wxnow" id="wx-now" hidden></div>
       <div class="days" id="days"></div>
       <p class="mut small" style="margin-top:12px" id="wx-src"></p>
     </div>
@@ -457,7 +457,7 @@ function decisions(){
   const D=[],sch=schedule(),c=counts();
   sch.forEach(j=>{
     const t=S.trucks.find(x=>x.id===j.id);
-    if(j.wait>15)D.push({key:`wait-${j.id}-${j.arr}`,rank:j.a-30,now:true,when:`Call supplier by ${toTime(j.a-30)}`,
+    if(j.wait>15&&!j.hold)D.push({key:`wait-${j.id}-${j.arr}`,rank:j.a-30,now:true,when:`Call supplier by ${toTime(j.a-30)}`,
       title:`Move ${j.id} to ${toTime(j.s)}`,why:`${j.load}. The crane is busy until ${toTime(j.s)}, so the truck would idle ${j.wait} min.`,
       imp:`<b>${j.wait} min</b> truck idle, detention risk`,
       acts:[['go',`Move to ${toTime(j.s)}`,()=>{t.arr=toTime(j.s)}],['',`Keep ${j.arr}`,()=>{}]]});
@@ -498,7 +498,7 @@ let shown=new Set(),DEC=[];
 function renderDecisions(){
   DEC=decisions();const top=DEC.slice(0,3);
   $('#dec-title').textContent=DEC.length?`${DEC.length} decision${DEC.length>1?'s':''} needed`:'No decisions waiting';
-  $('#dgrid').innerHTML=top.length?top.map((d,i)=>`<article class="dcard${d.now?' now':''}${shown.has(d.key)?'':' new'}">
+  $('#dgrid').innerHTML=top.length?top.map((d,i)=>`<article class="dcard${d.now?' urgent':''}${shown.has(d.key)?'':' new'}">
     <span class="when"><i></i>${d.when}</span><h3>${d.title}</h3><p>${d.why} ${d.imp}.</p>
     <div class="dbtn">${d.acts.map((a,k)=>`<button type="button" class="${a[0]}" data-dec="${i}" data-act="${k}">${a[1]}</button>`).join('')}</div></article>`).join('')
     :`<div class="dempty">Nothing to decide right now. The site is running to plan.</div>`;
