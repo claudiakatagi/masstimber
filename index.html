@@ -140,6 +140,18 @@ footer{padding-block:28px}
 .dhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
 .dhead>div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
 .dmut{color:#cbd6c5;font-size:14px}
+.pbars{display:grid;gap:10px;margin-top:18px;max-width:760px}
+.pb{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 54px;gap:12px;align-items:center;font-size:14px}
+.pb .tr{position:relative;height:18px;background:var(--plan);border-radius:9px;box-shadow:inset 0 0 0 1px var(--ln)}
+.pb .tr i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:var(--wood);transform-origin:left;animation:grow 1.4s cubic-bezier(.2,.7,.2,1)}
+.pb.cur .tr{height:26px;border-radius:13px}.pb.cur .tr i{border-radius:13px}
+.pb.cur .tr::after{content:'';position:absolute;inset:0;border-radius:13px;background:repeating-linear-gradient(90deg,transparent 0 calc(100%/24 - 2px),var(--bg) calc(100%/24 - 2px) calc(100%/24))}
+.pb .tr u{position:absolute;top:-5px;bottom:-5px;width:3px;border-radius:2px;background:var(--red)}
+.pb .tr em{position:absolute;top:100%;margin-top:4px;transform:translateX(-50%);font-size:12px;font-style:normal;color:var(--red);white-space:nowrap}
+.pb b{text-align:right;font-size:16px}
+.pb.cur b{font-size:20px}
+.pb.ov{margin-bottom:14px}
+@keyframes grow{from{transform:scaleX(0)}}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
 .dcard{background:var(--dc);border:1px solid var(--dl);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start}
 .dcard.new{animation:rise .5s ease-out}
@@ -154,14 +166,11 @@ footer{padding-block:28px}
 .dbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
 .dbtn button,.ghost{min-height:40px;padding:0 12px;font-size:15px;background:transparent;color:var(--dt);border-color:#6f826a}
 .dbtn button.go{background:#d0704a;border-color:#d0704a;color:#1d140e}
-.ghost:disabled{opacity:.4;cursor:default}
+.ghost:disabled{display:none}
 .dempty{background:var(--dc);border-radius:12px;padding:16px}
-.recent{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-top:12px;font-size:14px;color:#cbd6c5}
-.recent span{background:var(--dc);border:1px solid var(--dl);border-radius:20px;padding:3px 10px}
-.recent b{color:var(--dt);font-weight:600}
-#dlog{margin-top:6px;color:#d9e0d3;font-size:14px}
+#dlog{margin-top:10px;color:#d9e0d3;font-size:14px}
 #dlog summary{min-height:36px}
-@media(max-width:600px){.dcard:not(:first-child) p{display:none}.recent span:nth-of-type(2){display:none}}
+@media(max-width:600px){.dcard:not(:first-child) p{display:none}}
 #dlog ol{margin:4px 0 0;padding-left:22px;display:grid;gap:3px}
 .trol{animation:trol 16s ease-in-out infinite}
 .cab{transform-box:fill-box;transform-origin:top;animation:cab 16s ease-in-out infinite}
@@ -187,11 +196,10 @@ footer{padding-block:28px}
 <section class="band dec" id="decisions" aria-labelledby="dec-title">
   <div class="wrap">
     <div class="dhead">
-      <div><h1 id="dec-title">Decisions needed now</h1><p id="dec-sub" class="dmut">Ranked by deadline.</p></div>
+      <div><h1 id="dec-title">Decisions needed now</h1></div>
       <button type="button" id="undo" class="ghost">Undo last decision</button>
     </div>
     <div class="dgrid" id="dgrid"></div>
-    <div class="recent" id="recent"></div>
     <details id="dlog"><summary id="dlog-sum">Decision log</summary><ol id="dlog-list"></ol></details>
   </div>
 </section>
@@ -199,6 +207,7 @@ footer{padding-block:28px}
 <div class="band" style="padding-top:28px">
   <div class="wrap">
     <h2 id="title" style="font-size:clamp(26px,3.4vw,40px);max-width:24ch">Loading site status</h2>
+    <div class="pbars" id="pbars"></div>
     <div class="kpis" id="kpis"></div>
 
     <div class="hero">
@@ -448,7 +457,6 @@ let shown=new Set(),DEC=[];
 function renderDecisions(){
   DEC=decisions();const top=DEC.slice(0,3);
   $('#dec-title').textContent=DEC.length?`${DEC.length} decision${DEC.length>1?'s':''} needed`:'No decisions waiting';
-  $('#dec-sub').textContent=DEC.length?`Top ${Math.min(3,DEC.length)} by deadline. Resolve one and the next moves up.`:'Every open decision is resolved. New ones appear here as data changes.';
   $('#dgrid').innerHTML=top.length?top.map((d,i)=>`<article class="dcard${d.now?' now':''}${shown.has(d.key)?'':' new'}">
     <span class="when"><i></i>${d.when}</span><h3>${d.title}</h3><p>${d.why} ${d.imp}.</p>
     <div class="dbtn">${d.acts.map((a,k)=>`<button type="button" class="${a[0]}" data-dec="${i}" data-act="${k}">${a[1]}</button>`).join('')}</div></article>`).join('')
@@ -457,7 +465,6 @@ function renderDecisions(){
   $('#undo').disabled=!S.hist.length;
   $('#dlog-sum').textContent=`Full decision log (${S.done.length})`;
   const log=S.done.slice().reverse();
-  $('#recent').innerHTML=log.length?'Recent decisions '+log.slice(0,2).map(d=>`<span><b>${d.time}</b> ${d.title} → ${d.choice}</span>`).join(''):'';
   $('#dlog-list').innerHTML=log.map(d=>`<li><b>${d.time}</b> ${d.title} → ${d.choice}${d.by?` (${d.by})`:''}</li>`).join('')||'<li>No decisions yet.</li>';
 }
 
@@ -473,6 +480,11 @@ function render(){
   const fails=S.qa.filter(q=>q.s==='Fail').length;
   const vtxt=variance===0?'on baseline':`${Math.abs(variance)} working day${Math.abs(variance)===1?'':'s'} ${variance<0?'behind':'ahead of'} baseline`;
   $('#title').textContent=cur?`Level ${cur} deck is ${curPct}% placed, ${vtxt}`:`All timber placed, ${vtxt}`;
+  const curN=cur?S.panels.filter(p=>p.f===cur&&p.s==='installed').length:24,basePct=Math.min(100,Math.round(ELAPSED/45*100));
+  const pbKey=`${curN}-${c.installed}`;
+  if($('#pbars').dataset.k!==pbKey){$('#pbars').dataset.k=pbKey;
+  $('#pbars').innerHTML=`<div class="pb cur"><span>Level ${cur||10} deck<br><span class="mut">${curN} of 24 panels</span></span><div class="tr" role="progressbar" aria-valuenow="${curPct}" aria-valuemin="0" aria-valuemax="100" aria-label="Level ${cur||10} deck progress"><i style="width:${curPct}%"></i></div><b>${curPct}%</b></div>
+    <div class="pb ov"><span>All timber<br><span class="mut">${c.installed} of ${tot} panels</span></span><div class="tr" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="All timber progress"><i style="width:${pct}%"></i><u style="left:${basePct}%"></u><em style="left:${basePct}%">Baseline today ${basePct}%</em></div><b>${pct}%</b></div>`;}
   $('#kpis').innerHTML=[
     ['Panels installed',`${c.installed} / ${tot}`,`${pct}% of CLT floor panels`,false],
     ['Schedule',`${variance>0?'+':''}${variance} d`,'Working days against baseline',variance<0],
