@@ -10,11 +10,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f3ecdf,#15120e);--ink:light-dark(#1c1712,#efe6d8);--mut:light-dark(#6b6155,#a99d8d);
---card:light-dark(#fffaf1,#211b15);--ln:light-dark(#dccfbb,#3a3128);
---wood:light-dark(#a5652a,#cf8c4a);--site:light-dark(#e0a01c,#e8b040);--ship:light-dark(#2461d4,#5d90f0);
---fab:light-dark(#9a9389,#746c62);--plan:light-dark(#e8dece,#2b241d);--conc:light-dark(#cfc9bf,#3d3a36);
---red:light-dark(#cc2f18,#ff6b4f);--focus:light-dark(#2461d4,#8fb2ff)}
+--bg:light-dark(#f2ede3,#191612);--ink:light-dark(#2a2118,#efe7da);--mut:light-dark(#6e6253,#a99c8a);
+--card:light-dark(#fbf8f2,#231e18);--ln:light-dark(#ddd3c2,#3b332a);
+--wood:light-dark(#7b4f2c,#c08a5c);--site:light-dark(#c4643f,#e07f58);--ship:light-dark(#7f9a78,#9cb894);
+--fab:light-dark(#c9b993,#7d7059);--plan:light-dark(#ebe4d6,#2b251e);--conc:light-dark(#cdc8bf,#3f3b36);
+--red:light-dark(#a6321d,#ff7d62);--focus:light-dark(#4f6d48,#a9c79f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -135,30 +135,34 @@ form.add input{flex:1 1 220px}
 details{margin-top:20px}
 summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
 footer{padding-block:28px}
-.dec{--dk:light-dark(#241c14,#0e0b08);--dc:light-dark(#32281e,#1d1712);--dt:#f5eee2;background:var(--dk);color:var(--dt);color-scheme:dark}
-.dec h1{max-width:none}
-.dhead{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:22px}
-.dmut{color:#c9bba7;margin-top:8px}
-.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
-.dcard{background:var(--dc);border:1px solid #4a3d30;border-radius:14px;padding:20px;display:grid;gap:10px;align-content:start}
+.dec{--dk:#43543f;--dc:#4f6249;--dl:#6a7f64;--dt:#f2ede3;background:var(--dk);color:var(--dt);color-scheme:dark;padding-block:clamp(16px,2.2vw,26px)}
+.dec h1{font-size:clamp(22px,2.4vw,28px);max-width:none}
+.dhead{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;justify-content:space-between;margin-bottom:12px}
+.dhead>div{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}
+.dmut{color:#cbd6c5;font-size:14px}
+.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:10px}
+.dcard{background:var(--dc);border:1px solid var(--dl);border-radius:12px;padding:12px 14px;display:grid;gap:6px;align-content:start}
 .dcard.new{animation:rise .5s ease-out}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}}
-.dcard .when{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--site)}
-.dcard .when i{width:9px;height:9px;border-radius:50%;background:var(--site)}
-.dcard.now .when{color:#ff8a70}.dcard.now .when i{background:#ff8a70;animation:blink 1.6s ease-in-out infinite}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.dcard .when{display:flex;align-items:center;gap:7px;font-size:13px;font-weight:600;color:#ffcfb4}
+.dcard .when i{width:8px;height:8px;border-radius:50%;background:#ffcfb4}
+.dcard.now .when{color:#ffb595}.dcard.now .when i{background:#ffb595;animation:blink 1.6s ease-in-out infinite}
 @keyframes blink{50%{opacity:.25}}
-.dcard h3{font-size:22px;line-height:1.15}
-.dcard p{color:#dccfbd;font-size:15px}
-.dcard .imp{font-size:14px;color:var(--dt);border-top:1px solid #4a3d30;padding-top:10px}
-.dcard .imp b{color:var(--site)}
-.dbtn{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
-.dbtn button{background:transparent;color:var(--dt);border-color:#6a5a48}
-.dbtn button.go{background:var(--site);border-color:var(--site);color:#1c1712}
-.ghost{background:transparent;color:var(--dt);border-color:#6a5a48}
+.dcard h3{font-size:17px;line-height:1.2}
+.dcard p{color:#d9e0d3;font-size:14px;line-height:1.4}
+.dcard p b{color:#ffd8c2;font-weight:600}
+.dbtn{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.dbtn button,.ghost{min-height:40px;padding:0 12px;font-size:15px;background:transparent;color:var(--dt);border-color:#6f826a}
+.dbtn button.go{background:#d0704a;border-color:#d0704a;color:#1d140e}
 .ghost:disabled{opacity:.4;cursor:default}
-.dempty{background:var(--dc);border-radius:14px;padding:24px;font-size:18px}
-#dlog{margin-top:18px;color:#dccfbd}
-#dlog ol{margin:6px 0 0;padding-left:22px;display:grid;gap:4px;font-size:15px}
+.dempty{background:var(--dc);border-radius:12px;padding:16px}
+.recent{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:baseline;margin-top:12px;font-size:14px;color:#cbd6c5}
+.recent span{background:var(--dc);border:1px solid var(--dl);border-radius:20px;padding:3px 10px}
+.recent b{color:var(--dt);font-weight:600}
+#dlog{margin-top:6px;color:#d9e0d3;font-size:14px}
+#dlog summary{min-height:36px}
+@media(max-width:600px){.dcard:not(:first-child) p{display:none}.recent span:nth-of-type(2){display:none}}
+#dlog ol{margin:4px 0 0;padding-left:22px;display:grid;gap:3px}
 .trol{animation:trol 16s ease-in-out infinite}
 .cab{transform-box:fill-box;transform-origin:top;animation:cab 16s ease-in-out infinite}
 .load{animation:load 16s ease-in-out infinite}
@@ -187,6 +191,7 @@ footer{padding-block:28px}
       <button type="button" id="undo" class="ghost">Undo last decision</button>
     </div>
     <div class="dgrid" id="dgrid"></div>
+    <div class="recent" id="recent"></div>
     <details id="dlog"><summary id="dlog-sum">Decision log</summary><ol id="dlog-list"></ol></details>
   </div>
 </section>
@@ -345,7 +350,12 @@ function init(){
   }
   const set=(id,v)=>{panels.find(x=>x.id===id).mc=v};
   set('L06-P22',16.8);set('L07-P03',17.4);set('L05-P09',15.6);set('L06-P11',15.9);
-  return{panels,sel:'L06-P21',mode:'status',filter:null,limit:50,mcMax:15,done:[],hist:[],flags:{},
+  return{panels,sel:'L06-P21',mode:'status',filter:null,limit:50,mcMax:15,done:[[-4,'13:20','RFI 30: fire-stopping product for screw penetrations','Accepted consultant\'s listed system','Fire consultant'],
+      [-3,'09:05','Protect L5 deck before 12 mm rain','Approved tarps and held CLT deliveries','Site superintendent'],
+      [-2,'16:30','Re-sequence L6: bay B before bay A','Approved to follow crane reach','Project manager'],
+      [-1,'10:15','L5 deck level survey: 4 mm high at P09','Accepted, shim at partition','Structural'],
+      [-1,'15:40','Wind hold on L7 deliveries','Deferred 2 trucks to today','Site superintendent']]
+      .map(([d,t,title,choice,by],i)=>({key:'past-'+i,time:`${wday(addDays(today,d))} ${t}`,title,choice,by})),hist:[],flags:{},
     trucks:[
       {id:'Laydown',arr:'07:00',picks:4,min:20,load:'L6 CLT P21–P24 from laydown'},
       {id:'T-41',arr:'08:00',picks:4,min:20,load:'L7 CLT P11–P14'},
@@ -406,23 +416,23 @@ function decisions(){
       title:j.hold?`Re-plan ${j.id}: gusts to ${g} km/h`:`${j.id} runs past crane hours`,
       why:j.hold?`${j.load}. Picks ${toTime(j.s)}–${toTime(j.e)} overlap gusts above the ${S.limit} km/h limit.`:`${j.load}. Picks end ${toTime(j.e)}, after the 17:00 stop.`,
       imp:`<b>${j.picks} crane picks</b> at risk today`,
-      acts:[['go','Defer to tomorrow 07:00',()=>{t.def=true}],['','Keep, operator decides on site',()=>{}]]});}
+      acts:[['go','Defer to tomorrow',()=>{t.def=true}],['','Keep, operator decides',()=>{}]]});}
   });
   const wi=WX.findIndex((w,i)=>i>0&&i<4&&w[2]>=5);
   if(wi>0&&!S.flags.protect){const w=WX[wi],d=addDays(today,wi),exp=S.panels.filter(p=>p.s==='onsite'||(p.s==='installed'&&p.f>=6)).length;
     D.push({key:`rain-${wi}`,rank:(wi-1)*1440+600,when:`Before ${wday(d)} ${fmt(d)}`,
       title:`Protect exposed decks before ${wday(d)}'s rain`,why:`${w[2]} mm forecast, ${w[3]}% chance. ${exp} panels are on site or on unenclosed L6–L7 decks.`,
       imp:`Wet CLT can <b>delay encapsulation</b> while it dries`,
-      acts:[['go','Approve tarps and hold CLT deliveries',()=>{S.flags.protect='full'}],['','Tarps only',()=>{S.flags.protect='tarps'}]]});}
+      acts:[['go','Tarps + hold deliveries',()=>{S.flags.protect='full'}],['','Tarps only',()=>{S.flags.protect='tarps'}]]});}
   const wetP=S.panels.filter(p=>p.mc!=null&&p.mc>S.mcMax&&(p.s==='installed'||p.s==='onsite'));
   if(wetP.length&&!S.flags.enc){const fl=[...new Set(wetP.map(p=>'L'+p.f))].sort();
     D.push({key:`mc-${S.mcMax}-${wetP.length}`,rank:1700,when:'Before next encapsulation',
       title:`Hold encapsulation on ${fl.join(', ')}`,why:`${wetP.length} panels read above ${S.mcMax}% MC, highest ${wetP.map(p=>p.id+' '+p.mc+'%').sort((a,b)=>parseFloat(b.split(' ')[1])-parseFloat(a.split(' ')[1])).slice(0,2).join(', ')}.`,
       imp:`Closing in wet timber risks <b>trapped moisture</b>`,
-      acts:[['go','Hold and re-test in 48 h',()=>{S.flags.enc='hold'}],['','Proceed with consultant sign-off',()=>{S.flags.enc='proceed'}]]});}
+      acts:[['go','Hold, re-test in 48 h',()=>{S.flags.enc='hold'}],['','Proceed with sign-off',()=>{S.flags.enc='proceed'}]]});}
   S.qa.forEach((q,i)=>{if(q.s==='Fail')D.push({key:`qa-${i}`,rank:1500+i,when:`Before ${q.lv} close-in`,
     title:`Book re-inspection: ${q.lv} ${q.item.toLowerCase()}`,why:`Failed ${fmt(addDays(today,q.d))}, inspected by ${q.by}. ${q.lv} ceilings can't close until it passes.`,
-    imp:`Blocks <b>${q.lv} close-in</b>`,acts:[['go','Fix and book re-inspection',()=>{q.s='Open'}],['','Escalate to trade foreman',()=>{}]]})});
+    imp:`Blocks <b>${q.lv} close-in</b>`,acts:[['go','Book re-inspection',()=>{q.s='Open'}],['','Escalate to foreman',()=>{}]]})});
   S.rfis.forEach(r=>{if(r.s==='Open'&&-r.open>7&&!r.esc)D.push({key:`rfi-${r.n}`,rank:1600-(-r.open),when:`${-r.open} days open`,
     title:`Escalate RFI ${r.n} to ${r.to}`,why:esc(r.subj)+'.',imp:`<b>${-r.open-7} days</b> past the 7-day response window`,
     acts:[['go','Escalate today',()=>{r.esc=true}],['','Wait 2 more days',()=>{r.esc=true}]]})});
@@ -430,7 +440,7 @@ function decisions(){
   if(v<=-2&&!S.flags.recover)D.push({key:'recover',rank:2600,when:'This week',
     title:`Recover ${-v} working days`,why:`Timber erection is ${-v} working days behind baseline.`,
     imp:`Top-out slips <b>${-v} working days</b> if nothing changes`,
-    acts:[['go','Approve Saturday crane shifts',()=>{S.flags.recover='sat'}],['','Accept the new top-out date',()=>{S.flags.recover='accept'}]]});
+    acts:[['go','Approve Saturday shifts',()=>{S.flags.recover='sat'}],['','Accept new top-out',()=>{S.flags.recover='accept'}]]});
   const done=new Set(S.done.map(d=>d.key));
   return D.filter(d=>!done.has(d.key)).sort((a,b)=>a.rank-b.rank);
 }
@@ -438,15 +448,17 @@ let shown=new Set(),DEC=[];
 function renderDecisions(){
   DEC=decisions();const top=DEC.slice(0,3);
   $('#dec-title').textContent=DEC.length?`${DEC.length} decision${DEC.length>1?'s':''} needed`:'No decisions waiting';
-  $('#dec-sub').textContent=DEC.length?`Showing the ${Math.min(3,DEC.length)} most urgent, ranked by deadline. Resolve one and the next moves up.`:'Every open decision is resolved. New ones appear here as data changes.';
+  $('#dec-sub').textContent=DEC.length?`Top ${Math.min(3,DEC.length)} by deadline. Resolve one and the next moves up.`:'Every open decision is resolved. New ones appear here as data changes.';
   $('#dgrid').innerHTML=top.length?top.map((d,i)=>`<article class="dcard${d.now?' now':''}${shown.has(d.key)?'':' new'}">
-    <span class="when"><i></i>${d.when}</span><h3>${d.title}</h3><p>${d.why}</p><div class="imp">${d.imp}</div>
+    <span class="when"><i></i>${d.when}</span><h3>${d.title}</h3><p>${d.why} ${d.imp}.</p>
     <div class="dbtn">${d.acts.map((a,k)=>`<button type="button" class="${a[0]}" data-dec="${i}" data-act="${k}">${a[1]}</button>`).join('')}</div></article>`).join('')
     :`<div class="dempty">Nothing to decide right now. The site is running to plan.</div>`;
   shown=new Set(top.map(d=>d.key));
   $('#undo').disabled=!S.hist.length;
-  $('#dlog-sum').textContent=`Decision log (${S.done.length})`;
-  $('#dlog-list').innerHTML=S.done.map(d=>`<li><b>${d.time}</b> ${d.title}: ${d.choice}</li>`).join('')||'<li>No decisions yet.</li>';
+  $('#dlog-sum').textContent=`Full decision log (${S.done.length})`;
+  const log=S.done.slice().reverse();
+  $('#recent').innerHTML=log.length?'Recent decisions '+log.slice(0,2).map(d=>`<span><b>${d.time}</b> ${d.title} → ${d.choice}</span>`).join(''):'';
+  $('#dlog-list').innerHTML=log.map(d=>`<li><b>${d.time}</b> ${d.title} → ${d.choice}${d.by?` (${d.by})`:''}</li>`).join('')||'<li>No decisions yet.</li>';
 }
 
 function render(){
@@ -569,7 +581,7 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-id],[data-f],[data-dec],#m-status,#m-mc,#reset,#undo');if(!b)return;
   if(b.dataset.dec){const d=DEC[+b.dataset.dec],a=d&&d.acts[+b.dataset.act];if(!a)return;
     const {hist,...rest}=S;S.hist.push(JSON.stringify(rest));if(S.hist.length>30)S.hist.shift();
-    a[2]();const n=new Date();S.done.push({key:d.key,title:d.title,choice:a[1],time:n.toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit'})});render();return}
+    a[2]();const n=new Date();S.done.push({key:d.key,title:d.title,choice:a[1],time:'Today '+n.toLocaleTimeString('en-CA',{hour:'2-digit',minute:'2-digit',hour12:false}),by:'You'});render();return}
   if(b.id==='undo'){const h=S.hist.pop();if(h){const hist=S.hist;S={...JSON.parse(h),hist};render()}return}
   if(b.id==='reset'){S=init();render();return}
   if(b.id==='m-status'){S.mode='status';render();return}
