@@ -80,22 +80,24 @@ section{border-bottom:1px solid var(--ln)}
 label.inl{display:inline-flex;align-items:center;gap:8px;font-size:15px}
 label.inl input{width:110px}
 .tl{display:grid;gap:6px}
-.tlr{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:12px;align-items:center}
-.tlr .meta{display:grid;gap:4px}
-.tlr .meta input{width:120px}
+.tlr{display:grid;grid-template-columns:minmax(0,210px) minmax(0,1fr);gap:10px;align-items:center}
+.tlr .meta{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.tlr .meta input{width:128px;min-height:34px;padding:0 6px;font-size:15px}
+.tl{gap:4px!important}
 .trk{position:relative;height:34px;background:var(--card);border:1px solid var(--ln);border-radius:6px}
 .trk span{position:absolute;top:4px;bottom:4px;border-radius:4px}
 .trk .w{background:repeating-linear-gradient(135deg,var(--red) 0 3px,transparent 3px 7px);opacity:.75}
 .trk .p{background:var(--ink);color:var(--bg);font-size:13px;display:flex;align-items:center;padding-inline:6px;overflow:hidden;white-space:nowrap}
 .trk .p.hold{background:var(--red);color:#fff}
+.trk .lb{top:0;bottom:0;display:flex;align-items:center;font-size:13px;color:var(--mut);white-space:nowrap}
 .trk .a{width:3px;background:var(--ship);top:0;bottom:0}
 .wind{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:2px}
-.wind div{font-size:13px;text-align:center;padding:4px 0;border-radius:4px;background:var(--card);border:1px solid var(--ln)}
+.wind div{font-size:13px;text-align:center;padding:2px 0;line-height:1.25;border-radius:4px;background:var(--card);border:1px solid var(--ln)}
 .wind div.hi{background:var(--red);color:#fff;border-color:var(--red)}
 .axis{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--mut)}
-.flags{display:grid;gap:8px;margin-top:18px;padding:0;list-style:none}
-.flags li{padding:10px 14px;border-radius:8px;background:var(--card);border-left:4px solid var(--red)}
-.flags li.ok{border-left-color:var(--wood)}
+.csum{margin-top:10px;font-size:14px;color:var(--mut)}
+.csum b{color:var(--red)}
+.csum a{font-weight:600}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
 .days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
@@ -180,7 +182,7 @@ footer{padding-block:28px}
 @keyframes load{0%,44%{transform:translateY(0);opacity:1}52%,56%{transform:translateY(17.6px);opacity:1}58%,94%{transform:translateY(17.6px);opacity:0}96%{transform:translateY(0);opacity:0}100%{transform:translateY(0);opacity:1}}
 .cell.next{animation:next 1.4s ease-in-out infinite;position:relative;z-index:1}
 @keyframes next{50%{box-shadow:0 0 0 3px var(--ink)}}
-@media(max-width:600px){.bldg{padding-right:0;padding-top:12px}.mast,.jib{display:none}.tlr{grid-template-columns:minmax(0,1fr)}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.cell{min-height:22px}.fl{grid-template-columns:34px minmax(0,1fr) 8px minmax(0,1fr)}.bay{gap:1px}}
+@media(max-width:600px){.bldg{padding-right:0;padding-top:12px}.mast,.jib{display:none}.tlr{grid-template-columns:118px minmax(0,1fr);gap:6px}.tlr .meta{flex-direction:column;align-items:stretch;gap:0}.tlr .meta b{font-size:13px}.tlr .meta input{width:100%;min-height:30px;font-size:14px}.trk{height:44px}.trk .lb{display:none}.trk .p{font-size:0;padding:0}.days{grid-template-columns:repeat(4,minmax(0,1fr))}.cell{min-height:22px}.fl{grid-template-columns:34px minmax(0,1fr) 8px minmax(0,1fr)}.bay{gap:1px}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -253,14 +255,12 @@ footer{padding-block:28px}
 <section class="band" id="deliveries">
   <div class="wrap">
     <div class="head">
-      <div><h2>Today's crane plan</h2><p class="mut">Panels are picked straight from the truck to the deck. Move a truck's arrival to clear waits and wind holds.</p></div>
+      <div><h2>Today's crane plan</h2><p class="mut small">Edit an arrival time to re-plan. Hatched = truck waiting, red = wind hold.</p></div>
       <label class="inl">Crane wind limit, gust km/h <input type="number" id="wind-limit" min="20" max="100" step="1"></label>
     </div>
-    <div class="tlr"><span class="small mut">Forecast gust, km/h</span><div class="wind" id="wind"></div></div>
-    <div class="tlr" style="margin:4px 0 10px"><span></span><div class="axis" id="axis"></div></div>
+    <div class="tlr" style="margin-bottom:6px"><span class="small mut">Hour and gust, km/h</span><div class="wind" id="wind"></div></div>
     <div class="tl" id="tl"></div>
-    <ul class="flags" id="flags"></ul>
-    <p class="mut small" style="margin-top:12px">Pick rates (20 min per CLT panel, 12 min per glulam column) and the wind limit are planning assumptions. Use the crane manufacturer's and operator's limits on a real site.</p>
+    <p class="csum" id="csum"></p>
   </div>
 </section>
 
@@ -525,18 +525,12 @@ function render(){
 
   // deliveries
   $('#wind-limit').value=S.limit;
-  $('#wind').innerHTML=GUST.map(g=>`<div class="${g>S.limit?'hi':''}">${g}</div>`).join('');
-  $('#axis').innerHTML=GUST.map((_,i)=>`<span>${String(6+i).padStart(2,'0')}</span>`).join('');
+  $('#wind').innerHTML=GUST.map((g,i)=>`<div class="${g>S.limit?'hi':''}"><span style="opacity:.7">${String(6+i).padStart(2,'0')}</span><br>${g}</div>`).join('');
   const X=m=>((m-DAY0)/(DAY1-DAY0)*100).toFixed(2)+'%';
   const W=(a,b)=>((b-a)/(DAY1-DAY0)*100).toFixed(2)+'%';
-  $('#tl').innerHTML=sch.map(j=>`<div class="tlr"><div class="meta"><b>${j.id}</b><span class="small mut">${j.load}</span>
-    <input type="time" id="arr-${j.id}" data-t="${j.id}" value="${j.arr}" step="900" aria-label="${j.id} arrival time"></div>
-    <div class="trk">${j.wait>0?`<span class="w" style="left:${X(j.a)};width:${W(j.a,j.s)}"></span>`:''}<span class="p${j.hold?' hold':''}" style="left:${X(j.s)};width:${W(j.s,j.e)}">${toTime(j.s)}–${toTime(j.e)}</span><span class="a" style="left:${X(j.a)}"></span></div></div>`).join('')+S.trucks.filter(t=>t.def).map(t=>`<div class="tlr"><div class="meta"><b>${t.id}</b><span class="small mut">${t.load}</span></div><div class="trk"><span class="p" style="left:1%;right:1%;background:var(--fab)">Deferred to tomorrow 07:00</span></div></div>`).join('');
-  $('#flags').innerHTML=issues.length?issues.map(j=>[
-      j.wait>15?`<li><b>${j.id}</b> waits ${j.wait} min for the crane. Detention charges likely. Move its arrival to ${toTime(j.s)}.</li>`:'',
-      j.hold?`<li><b>${j.id}</b> picks run into gusts above ${S.limit} km/h. Expect a wind hold. Move it earlier or to tomorrow.</li>`:'',
-      j.e>17*60?`<li><b>${j.id}</b> finishes at ${toTime(j.e)}, past the 17:00 crane stop.</li>`:''].join('')).join('')
-    :`<li class="ok">No waits over 15 minutes, no wind holds, crane done by ${toTime(Math.max(...sch.map(j=>j.e)))}.</li>`;
+  $('#tl').innerHTML=sch.map(j=>`<div class="tlr"><div class="meta"><b>${j.id}</b><input type="time" id="arr-${j.id}" data-t="${j.id}" value="${j.arr}" step="900" aria-label="${j.id} arrival time"></div>
+    <div class="trk">${j.wait>0?`<span class="w" style="left:${X(j.a)};width:${W(j.a,j.s)}"></span>`:''}<span class="p${j.hold?' hold':''}" style="left:${X(j.s)};width:${W(j.s,j.e)}" title="${j.load}">${toTime(j.s)}–${toTime(j.e)}</span><span class="lb" style="${(j.e-DAY0)/(DAY1-DAY0)>.72?`right:calc(${(100-(j.s-DAY0)/(DAY1-DAY0)*100).toFixed(2)}% + 8px)`:`left:calc(${X(j.e)} + 8px)`}">${j.load}</span><span class="a" style="left:${X(j.a)}"></span></div></div>`).join('')+S.trucks.filter(t=>t.def).map(t=>`<div class="tlr"><div class="meta"><b>${t.id}</b></div><div class="trk"><span class="p" style="left:1%;right:1%;background:var(--fab);color:var(--ink)">Deferred to tomorrow 07:00 · ${t.load}</span></div></div>`).join('');
+  $('#csum').innerHTML=(issues.length?`<b>${issues.length} conflict${issues.length>1?'s':''}</b>, resolve in <a href="#decisions">Decisions needed now</a>. `:`No conflicts, crane done by ${toTime(Math.max(...sch.map(j=>j.e)))}. `)+'Pick rates (20 min per CLT panel, 12 per glulam column) and the wind limit are planning assumptions.';
 
   // weather
   const wx=WX;
