@@ -21,5 +21,5 @@ Open `index.html` in a browser. There is no build step, backend or saved data: c
 ## Credits
 
 - **Concept, product and build:** [Claudia Katagi](https://www.linkedin.com/in/claudiayurikatagi/), VP, Data & AI Strategy
-- **Mass timber expertise:** Niall Clark, construction domain partner
+- **Mass timber expertise:** [Niall Clarke](https://www.linkedin.com/in/niall-clarke-17153496/), construction domain partner
 - Personal project, built with AI (Claude).
